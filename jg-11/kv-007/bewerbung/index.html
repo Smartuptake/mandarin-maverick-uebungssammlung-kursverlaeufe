@@ -171,7 +171,8 @@ const LOGO = '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width=
 
 const $ = id => document.getElementById(id);
 $('logoStart').innerHTML = LOGO; $('logoRing').innerHTML = LOGO; $('padlet').href = PADLET;
-// Videos: je Clip ein stummes <video>, läuft synchron zum Ton (Ton geht über Web Audio auch in die Aufnahme)
+// Videos: je Clip ein <video> mit eigenem Ton (Lippen synchron, auch mit Bluetooth-Kopfhörern).
+// Für die Aufnahme läuft derselbe Ton still als Web-Audio-Puffer in den Rekorder.
 const VID = {};
 function videoBauen(c, url) {
   const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = url;
@@ -181,10 +182,13 @@ function videoZeigen(nr, abspielen) {
   const v = VID[nr]; if (!v) return;
   v.parentNode.querySelectorAll('video').forEach(x => { if (x !== v) { x.classList.remove('zu'); x.pause(); } });
   v.classList.add('zu');
-  if (abspielen) { try { v.currentTime = 0; } catch (e) {} v.play().catch(() => {}); }
+  if (abspielen) { try { v.currentTime = 0; } catch (e) {} v.muted = false; v._spielt = true; return v.play(); }
 }
-function videoStopp(nr) { const v = VID[nr]; if (v) v.pause(); }
-function alleVideosStopp() { Object.values(VID).forEach(v => v.pause()); }
+function videosFreischalten() {   // iOS: Ton erst nach einer Berührung – alle Videos im selben Tipp einmal anstoßen
+  Object.values(VID).forEach(v => { v.muted = false; const p = v.play(); if (p) p.then(() => { if (!v._spielt) { v.pause(); v.currentTime = 0; } }).catch(() => {}); v.pause(); });
+}
+function videoStopp(nr) { const v = VID[nr]; if (v) { v._spielt = false; v.pause(); } }
+function alleVideosStopp() { Object.values(VID).forEach(v => { v.onended = null; v._spielt = false; v.pause(); }); }
 function zeige(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
 
 let ctx, ziel, rec, teile = [], stream, start0, uhrTimer, idx = -1, quelle, puffer = {}, utAn = false, hilfeAn = true, aufTimer, datei;
@@ -217,7 +221,7 @@ $('bereit').onclick = async () => {
 };
 $('ablehnen').onclick = () => { klingel && klingel.close(); zeige('start'); };
 $('annehmen').onclick = async () => {
-  klingel && klingel.close();
+  klingel && klingel.close(); videosFreischalten();
   ziel = ctx.createMediaStreamDestination();
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: { facingMode: 'user' } });
@@ -242,16 +246,28 @@ const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Mat
 let laeuft = null, wiederholung = 0, pausiert = false;
 function quelleStarten(c, fertig) {
   if (quelle) try { quelle.onended = null; quelle.stop(); } catch (e) {}
-  alleVideosStopp();
+  quelle = null; alleVideosStopp();
   document.querySelectorAll('.spricht').forEach(e => e.classList.remove('spricht'));
-  const b = puffer[c.nr]; const el = c.wer === 'becker' ? $('becker') : $('haupt');
+  const b = puffer[c.nr], v = VID[c.nr]; const el = c.wer === 'becker' ? $('becker') : $('haupt');
   $('ut').innerHTML = c.wer === 'becker' ? c.de : c.py; $('ut').classList.toggle('an', utAn);
   $('becker').classList.toggle('gross', c.wer === 'becker');
-  el.classList.add('spricht'); videoZeigen(c.nr, true);
-  const ende = () => { videoStopp(c.nr); el.classList.remove('spricht'); $('becker').classList.remove('gross'); fertig(); };
-  if (!b) { setTimeout(ende, 2000); return; }
-  quelle = ctx.createBufferSource(); quelle.buffer = b; quelle.connect(ctx.destination); if (ziel) quelle.connect(ziel);
-  quelle.onended = ende; quelle.start();
+  el.classList.add('spricht');
+  let fertigGemeldet = false;
+  const ende = () => { if (fertigGemeldet) return; fertigGemeldet = true; videoStopp(c.nr); el.classList.remove('spricht'); $('becker').classList.remove('gross'); fertig(); };
+  // Ton-Puffer: still in die Aufnahme; nur hörbar, wenn es kein Video gibt oder das Video nicht mit Ton starten darf
+  const pufferStarten = hoerbar => {
+    if (!b) return null; const q = ctx.createBufferSource(); q.buffer = b;
+    if (ziel) q.connect(ziel); if (hoerbar) { q.connect(ctx.destination); q.onended = ende; }
+    q.start(); quelle = q; return q;
+  };
+  if (!v) { if (!pufferStarten(true)) setTimeout(ende, 2000); return; }
+  v.onended = ende;
+  const p = videoZeigen(c.nr, true);
+  pufferStarten(false);
+  if (p) p.catch(() => {   // Ton im Video blockiert: stumm abspielen, Ton aus dem Puffer
+    if (fertigGemeldet) return; v.muted = true; v.play().catch(() => {});
+    if (quelle) try { quelle.stop(); } catch (e) {} pufferStarten(true);
+  });
 }
 function spiele(c) {
   return new Promise(res => { laeuft = { c, res }; quelleStarten(c, () => { laeuft = null; res(); }); });
