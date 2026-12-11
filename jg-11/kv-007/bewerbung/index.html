@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Videoanruf · Zhōu āyí · Běijīng huānyíng nǐ</title>
+<style>
+:root { --gruen: #07C160; --rot: #FA5151; --teal: #039A9A; --blau: #2F6FD6; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #111; font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; color: #fff; }
+.app { position: relative; max-width: 520px; height: 100dvh; margin: 0 auto; overflow: hidden; background: #1b1b1b; }
+.screen { position: absolute; inset: 0; display: none; flex-direction: column; }
+.screen.on { display: flex; }
+button { font: inherit; border: 0; cursor: pointer; }
+
+/* Start */
+#start { background: linear-gradient(180deg, #F3FAFA, #E0F1F1); color: #111; padding: 48px 28px; text-align: center; justify-content: center; gap: 18px; }
+#start h1 { font-size: 26px; margin: 0; color: var(--blau); }
+#start p { margin: 0; line-height: 1.5; color: #333; }
+#start ul { text-align: left; margin: 0 auto; padding-left: 20px; line-height: 1.8; color: #333; }
+.knopf { background: var(--gruen); color: #fff; font-weight: 700; font-size: 18px; padding: 14px 26px; border-radius: 12px; }
+.knopf.grau { background: #E5E5E5; color: #222; }
+
+/* Klingeln */
+#ring { background: radial-gradient(circle at 50% 30%, #3a3a3a, #121212 70%); align-items: center; padding-top: 90px; gap: 14px; }
+.ring-bild { width: 120px; height: 120px; border-radius: 22px; overflow: hidden; animation: puls 1.6s infinite; }
+@keyframes puls { 0%,100% { box-shadow: 0 0 0 0 rgba(7,193,96,.6); } 50% { box-shadow: 0 0 0 18px rgba(7,193,96,0); } }
+.ring-name { font-size: 26px; font-weight: 600; }
+.ring-text { color: #bbb; font-size: 15px; }
+.ring-knoepfe { position: absolute; bottom: 70px; left: 0; right: 0; display: flex; justify-content: space-around; }
+.rund { width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.rund svg { width: 32px; height: 32px; }
+.rund-l { text-align: center; font-size: 13px; color: #ccc; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+/* Anruf */
+#call { background: #000; }
+.haupt { position: absolute; inset: 0; }
+.haupt video, .becker video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #000; visibility: hidden; }
+.haupt video.zu, .becker video.zu { visibility: visible; }
+.becker #beckerBild { position: absolute; inset: 0; }
+.spricht::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--gruen); pointer-events: none; animation: sp 1s infinite; }
+@keyframes sp { 50% { box-shadow: inset 0 0 0 4px rgba(7,193,96,.25); } }
+.kopfzeile { position: absolute; top: 0; left: 0; right: 0; padding: 40px 16px 10px; background: linear-gradient(180deg, rgba(0,0,0,.55), transparent); z-index: 5; }
+.kz-name { font-weight: 600; font-size: 17px; } .kz-zeit { font-size: 13px; color: #ddd; }
+.aufn { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #fff; background: rgba(250,81,81,.85); padding: 2px 8px; border-radius: 8px; margin-left: 6px; }
+.aufn::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+.selbst { position: absolute; top: 84px; right: 12px; width: 96px; height: 136px; border-radius: 10px; overflow: hidden; background: #333; z-index: 6; border: 1px solid rgba(255,255,255,.3); }
+.selbst video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.selbst .ich { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #aaa; }
+.becker { position: absolute; top: 230px; right: 12px; width: 96px; height: 136px; border-radius: 10px; overflow: hidden; z-index: 6; border: 1px solid rgba(255,255,255,.3); display: none; }
+.becker.an { display: block; animation: rein .5s; }
+@keyframes rein { from { transform: translateX(120px); } }
+.becker .bn { position: absolute; bottom: 0; left: 0; right: 0; font-size: 11px; text-align: center; background: rgba(0,0,0,.55); padding: 2px; }
+.becker.gross { top: 0; right: 0; width: 100%; height: 100%; border-radius: 0; border: 0; z-index: 2; }
+.becker.gross .bn { font-size: 14px; padding: 6px; bottom: 210px; background: none; text-shadow: 0 1px 3px #000; }
+.ut { position: absolute; left: 14px; right: 14px; bottom: 120px; z-index: 7; background: rgba(0,0,0,.6); border-radius: 10px; padding: 10px 12px; font-size: 17px; line-height: 1.45; display: none; }
+.ut.an { display: block; }
+#call.mitAufgabe .ut { bottom: auto; top: 250px; left: 14px; right: 120px; font-size: 15px; }
+.leiste { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 10px 30px; display: flex; justify-content: space-around; align-items: flex-start; background: linear-gradient(0deg, rgba(0,0,0,.7), transparent); z-index: 8; }
+.lk { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: #ddd; background: none; }
+.lk .rund { width: 56px; height: 56px; background: rgba(255,255,255,.22); }
+.lk .rund svg { width: 26px; height: 26px; }
+.lk.akt .rund { background: #fff; } .lk.akt .rund svg * { stroke: #111; fill: none; }
+.lk.auf .rund { background: var(--rot); }
+
+/* Aufgabe */
+.aufgabe { position: absolute; left: 10px; right: 10px; bottom: 112px; z-index: 9; background: rgba(255,255,255,.97); color: #111; border-radius: 16px; padding: 14px 16px 16px; display: none; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+.aufgabe.an { display: block; animation: hoch .35s; }
+@keyframes hoch { from { transform: translateY(40px); opacity: 0; } }
+.af-kopf { display: flex; align-items: center; gap: 12px; }
+.af-text { flex: 1; } .af-t { font-size: 12px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: .5px; }
+.af-a { font-size: 16px; font-weight: 700; margin-top: 2px; }
+.uhr { width: 58px; height: 58px; flex: none; position: relative; }
+.uhr svg { width: 58px; height: 58px; transform: rotate(-90deg); }
+.uhr span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; }
+.uhr.um span { color: var(--rot); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.chip { background: #EEF4FF; color: var(--blau); border-radius: 8px; padding: 4px 9px; font-size: 15px; font-weight: 600; }
+.hilfe-zu .chips { display: none; }
+.af-unten { display: flex; gap: 8px; }
+.af-unten button { flex: 1; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 15px; }
+.weiter { background: var(--gruen); color: #fff; } .hk { background: #EEE; color: #333; }
+
+/* Ende */
+#ende { background: linear-gradient(180deg, #F3FAFA, #E0F1F1); color: #111; padding: 40px 24px; gap: 14px; align-items: stretch; overflow-y: auto; }
+#ende h2 { margin: 0; font-size: 24px; text-align: center; } .e-zeit { text-align: center; color: #666; margin-top: -8px; }
+.karte { background: #fff; border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(0,0,0,.07); }
+.karte h3 { margin: 0 0 8px; font-size: 16px; color: var(--teal); }
+.karte audio { width: 100%; }
+.karte ol { margin: 0; padding-left: 20px; line-height: 1.6; }
+.padlet { display: block; text-align: center; background: #FF4081; color: #fff; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 12px; font-size: 17px; }
+.hinweis { font-size: 13px; color: #666; line-height: 1.45; }
+.dialog { position: absolute; inset: 0; background: rgba(0,0,0,.55); z-index: 60; display: none; align-items: center; justify-content: center; padding: 30px; }
+.dialog.an { display: flex; }
+.dialog .karte { color: #111; text-align: center; }
+.dialog .af-unten { margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+ <!-- Start -->
+ <div class="screen on" id="start">
+  <div id="logoStart" style="width:90px;height:90px;margin:0 auto"></div>
+  <h1>Wǒ xiǎng dāng dǎoyóu!</h1>
+  <p>Gleich ruft dich <b>Frau Zhōu</b> von „Běijīng huānyíng nǐ“ an.</p>
+  <ul>
+   <li>Kopfhörer auf, ruhigen Platz suchen</li>
+   <li>Vorbereitungsblatt bereitlegen</li>
+   <li>Mikrofon erlauben – das Gespräch wird aufgenommen</li>
+  </ul>
+  <div><button class="knopf" id="bereit">Ich bin bereit</button></div>
+ </div>
+
+ <!-- Klingeln -->
+ <div class="screen" id="ring">
+  <div class="ring-bild" id="logoRing"></div>
+  <div class="ring-name">Zhōu āyí</div>
+  <div class="ring-text">Běijīng huānyíng nǐ</div>
+  <div class="ring-text">lädt dich zu einem Videoanruf ein …</div>
+  <div class="ring-knoepfe">
+   <div class="rund-l"><button class="rund" style="background:var(--rot)" id="ablehnen"><svg viewBox="0 0 24 24"><path d="M3 15c5-5 13-5 18 0l-2.5 2.5-3-1.5v-2.5a11 11 0 0 0-7 0V16l-3 1.5z" fill="#fff" transform="rotate(135 12 12)"/></svg></button>Ablehnen</div>
+   <div class="rund-l"><button class="rund" style="background:var(--gruen)" id="annehmen"><svg viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4.5-2.2 1.6a12 12 0 0 0 6.1 6.1l1.6-2.2L21 14.5v3c0 1.6-1.4 2.6-2.8 2.4C10.3 19 5 13.7 4.1 5.8 3.9 4.4 4.9 3 6.5 3z" fill="#fff"/></svg></button>Annehmen</div>
+  </div>
+ </div>
+
+ <!-- Anruf -->
+ <div class="screen" id="call">
+  <div class="haupt" id="haupt"></div>
+  <div class="kopfzeile"><div class="kz-name">Zhōu āyí <span class="aufn" id="aufnBadge" style="display:none">Aufnahme</span></div><div class="kz-zeit" id="zeit">00:00</div></div>
+  <div class="selbst"><video id="cam" autoplay playsinline muted></video><div class="ich" id="ich">Du</div></div>
+  <div class="becker" id="becker"><div id="beckerBild"></div><div class="bn">Herr Becker</div></div>
+  <div class="ut" id="ut"></div>
+  <div class="aufgabe" id="aufgabe">
+   <div class="af-kopf">
+    <div class="af-text"><div class="af-t">Du bist dran</div><div class="af-a" id="afA"></div></div>
+    <div class="uhr" id="uhr"><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="25" fill="none" stroke="#E5E5E5" stroke-width="5"/><circle id="uhrKreis" cx="29" cy="29" r="25" fill="none" stroke="#07C160" stroke-width="5" stroke-linecap="round" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><span id="uhrZahl">45</span></div>
+   </div>
+   <div class="chips" id="chips"></div>
+   <div class="af-unten"><button class="hk" id="hilfeKnopf">Hilfen ausblenden</button><button class="weiter" id="weiter">Fertig – weiter</button></div>
+  </div>
+  <div class="leiste">
+   <button class="lk" id="nochmal"><span class="rund"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg></span>Nochmal hören</button>
+   <button class="lk" id="utKnopf"><span class="rund"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h4M13 11h4M7 15h7"/></svg></span>Untertitel</button>
+   <button class="lk auf" id="auflegen"><span class="rund"><svg viewBox="0 0 24 24"><path d="M3 15c5-5 13-5 18 0l-2.5 2.5-3-1.5v-2.5a11 11 0 0 0-7 0V16l-3 1.5z" fill="#fff"/></svg></span>Auflegen</button>
+  </div>
+  <div class="dialog" id="aufDialog"><div class="karte"><b>Gespräch wirklich beenden?</b><div class="hinweis">Deine Aufnahme bis hierher bleibt erhalten.</div>
+   <div class="af-unten"><button class="hk" id="neinAuf">Weiter sprechen</button><button class="weiter" style="background:var(--rot)" id="jaAuf">Beenden</button></div></div></div>
+ </div>
+
+ <!-- Ende -->
+ <div class="screen" id="ende">
+  <h2>Anruf beendet</h2>
+  <div class="e-zeit" id="eZeit"></div>
+  <div class="karte"><h3>1 · Deine Aufnahme</h3><audio id="eAudio" controls></audio>
+   <div class="hinweis" id="eHinweis">Hör dir mindestens eine deiner Antworten noch einmal an.</div></div>
+  <div class="karte"><h3>2 · Speichern</h3><button class="knopf" id="speichern" style="width:100%">Aufnahme speichern</button>
+   <div class="hinweis" style="margin-top:6px">Die Datei landet in „Dateien“ (iPad) bzw. „Downloads“.</div></div>
+  <div class="karte"><h3>3 · Auf Padlet hochladen</h3><a class="padlet" id="padlet" target="_blank" rel="noopener">Padlet öffnen</a>
+   <div class="hinweis" style="margin-top:6px">Neuer Beitrag → Datei anhängen → deine Aufnahme. Titel: dein Vorname + „Videoanruf“.</div></div>
+  <div class="karte"><h3>4 · Kurz nachdenken</h3><ol><li>Welche Frage war leicht, welche schwer?</li><li>Was sagst du beim nächsten Mal anders?</li></ol></div>
+  <button class="knopf grau" id="nochmalAlles">Noch einmal anrufen lassen</button>
+ </div>
+</div>
+
+<script src="clips.js"></script>
+<script>
+const PADLET = 'https://padlet.com/Smartuptake/chinesisch-at-dsp-jgst-10-11-sj-2025-26-2026-27-41zcpkok5doazgk9';
+const LOGO = '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" rx="18" fill="#C8102E"/><circle cx="50" cy="50" r="40" fill="none" stroke="#F6C445" stroke-width="2.5"/><path d="M50,16 l3,6 h-6z" fill="#F6C445"/><path d="M30,34 Q50,20 70,34 Z" fill="#1E5AA8"/><rect x="34" y="34" width="32" height="7" fill="#F6C445"/><path d="M24,49 Q50,33 76,49 Z" fill="#1E5AA8"/><rect x="29" y="49" width="42" height="7" fill="#F6C445"/><path d="M19,64 Q50,46 81,64 Z" fill="#1E5AA8"/><rect x="24" y="64" width="52" height="8" fill="#F6C445"/><rect x="18" y="72" width="64" height="5" fill="#fff"/><text x="50" y="91" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="PingFang SC, sans-serif">北京欢迎你</text></svg>';
+
+const $ = id => document.getElementById(id);
+$('logoStart').innerHTML = LOGO; $('logoRing').innerHTML = LOGO; $('padlet').href = PADLET;
+// Videos: je Clip ein stummes <video>, läuft synchron zum Ton (Ton geht über Web Audio auch in die Aufnahme)
+const VID = {};
+function videoBauen(c, url) {
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = url;
+  (c.wer === 'becker' ? $('beckerBild') : $('haupt')).appendChild(v); VID[c.nr] = v; return v;
+}
+function videoZeigen(nr, abspielen) {
+  const v = VID[nr]; if (!v) return;
+  v.parentNode.querySelectorAll('video').forEach(x => { if (x !== v) { x.classList.remove('zu'); x.pause(); } });
+  v.classList.add('zu');
+  if (abspielen) { try { v.currentTime = 0; } catch (e) {} v.play().catch(() => {}); }
+}
+function videoStopp(nr) { const v = VID[nr]; if (v) v.pause(); }
+function alleVideosStopp() { Object.values(VID).forEach(v => v.pause()); }
+function zeige(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
+
+let ctx, ziel, rec, teile = [], stream, start0, uhrTimer, idx = -1, quelle, puffer = {}, utAn = false, hilfeAn = true, aufTimer, datei;
+const ICH_BECKER = CLIPS.findIndex(c => c.nr === '6');
+
+// Klingelton (WeChat-ähnlich, synthetisch)
+let klingel;
+function klingeln() {
+  const k = new AudioContext(); let t = k.currentTime;
+  const ton = (f, a, d) => { const o = k.createOscillator(), g = k.createGain(); o.frequency.value = f; o.type = 'sine'; g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(.18, a + .02); g.gain.exponentialRampToValueAtTime(.001, a + d); o.connect(g).connect(k.destination); o.start(a); o.stop(a + d); };
+  for (let r = 0; r < 12; r++) { const b = t + r * 2.2; [880, 1175, 988, 1319].forEach((f, i) => ton(f, b + i * .16, .35)); }
+  klingel = k;
+}
+$('bereit').onclick = async () => {
+  ctx = new AudioContext();
+  const k = $('bereit'); k.disabled = true; let n = 0; const gesamt = CLIPS.length * 2;
+  const schritt = () => { n++; k.textContent = `Verbindung wird aufgebaut … ${Math.round(100 * n / gesamt)} %`; };
+  schritt(); n--;
+  // Ton und Video vollständig vorladen (langsames Netz: lieber einmal warten als ruckeln)
+  await Promise.all(CLIPS.map(async c => {
+    try { const r = await fetch(`audio/${c.nr}.mp3`); puffer[c.nr] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('Ton', c.nr, e); }
+    schritt();
+    try { const r = await fetch(`video/${c.nr}.mp4`); videoBauen(c, URL.createObjectURL(await r.blob())); } catch (e) { console.warn('Video', c.nr, e); }
+    schritt();
+  }));
+  // Standbilder vor dem ersten Abspielen: Frau Zhōu (1a), Herr Becker (7)
+  videoZeigen(CLIPS[0].nr, false); const b0 = CLIPS.find(c => c.wer === 'becker'); if (b0) videoZeigen(b0.nr, false);
+  k.disabled = false; k.textContent = 'Ich bin bereit';
+  zeige('ring'); klingeln();
+};
+$('ablehnen').onclick = () => { klingel && klingel.close(); zeige('start'); };
+$('annehmen').onclick = async () => {
+  klingel && klingel.close();
+  ziel = ctx.createMediaStreamDestination();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: { facingMode: 'user' } });
+  } catch (e) {
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e2) { stream = null; }
+  }
+  if (stream) {
+    if (stream.getVideoTracks().length) { $('cam').srcObject = new MediaStream(stream.getVideoTracks()); $('ich').style.display = 'none'; }
+    ctx.createMediaStreamSource(new MediaStream(stream.getAudioTracks())).connect(ziel);
+    const typ = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+    rec = new MediaRecorder(ziel.stream, typ ? { mimeType: typ } : {}); teile = [];
+    rec.ondataavailable = e => e.data.size && teile.push(e.data); rec.start(1000);
+    $('aufnBadge').style.display = '';
+  } else { $('aufnBadge').style.display = 'none'; $('ich').textContent = 'kein Mikrofon'; $('ut').textContent = 'Ohne Mikrofon wird nichts aufgenommen – du kannst trotzdem üben.'; $('ut').classList.add('an'); setTimeout(() => $('ut').classList.toggle('an', utAn), 4000); }
+  zeige('call'); start0 = Date.now();
+  uhrTimer = setInterval(() => $('zeit').textContent = mmss((Date.now() - start0) / 1000), 500);
+  setTimeout(() => naechster(), 900);
+};
+const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+// Ein Abspieler für alles: der laufende Clip kann jederzeit neu gestartet werden, ohne dass der Ablauf hängen bleibt.
+let laeuft = null, wiederholung = 0, pausiert = false;
+function quelleStarten(c, fertig) {
+  if (quelle) try { quelle.onended = null; quelle.stop(); } catch (e) {}
+  alleVideosStopp();
+  document.querySelectorAll('.spricht').forEach(e => e.classList.remove('spricht'));
+  const b = puffer[c.nr]; const el = c.wer === 'becker' ? $('becker') : $('haupt');
+  $('ut').innerHTML = c.wer === 'becker' ? c.de : c.py; $('ut').classList.toggle('an', utAn);
+  $('becker').classList.toggle('gross', c.wer === 'becker');
+  el.classList.add('spricht'); videoZeigen(c.nr, true);
+  const ende = () => { videoStopp(c.nr); el.classList.remove('spricht'); $('becker').classList.remove('gross'); fertig(); };
+  if (!b) { setTimeout(ende, 2000); return; }
+  quelle = ctx.createBufferSource(); quelle.buffer = b; quelle.connect(ctx.destination); if (ziel) quelle.connect(ziel);
+  quelle.onended = ende; quelle.start();
+}
+function spiele(c) {
+  return new Promise(res => { laeuft = { c, res }; quelleStarten(c, () => { laeuft = null; res(); }); });
+}
+function abschnitt() {   // was zuletzt gesagt wurde: zusammenhängende Clips derselben Person bis zur letzten Aufgabe
+  let a = idx; const w = CLIPS[idx].wer;
+  while (a > 0 && !CLIPS[a - 1].zeit && CLIPS[a - 1].wer === w) a--;
+  return CLIPS.slice(a, idx + 1);
+}
+async function wiederholen() {
+  const nr = ++wiederholung; pausiert = true;
+  for (const c of abschnitt()) {
+    if (nr !== wiederholung) return;
+    await new Promise(r => quelleStarten(c, r));
+  }
+  if (nr === wiederholung) pausiert = false;
+}
+async function naechster() {
+  idx++; $('aufgabe').classList.remove('an'); $('call').classList.remove('mitAufgabe');
+  if (idx >= CLIPS.length) return beenden();
+  const c = CLIPS[idx];
+  if (idx >= ICH_BECKER) $('becker').classList.add('an');
+  await spiele(c);
+  if (c.zeit) aufgabe(c); else setTimeout(naechster, 700);
+}
+function aufgabe(c) {
+  $('afA').textContent = c.auftrag.replace(/^./, m => m.toUpperCase());
+  $('chips').innerHTML = c.hilfen.map(h => `<span class="chip">${h}</span>`).join('');
+  $('aufgabe').classList.toggle('hilfe-zu', !hilfeAn); $('aufgabe').classList.add('an'); $('call').classList.add('mitAufgabe');
+  let rest = c.zeit; const k = $('uhrKreis'); $('uhr').classList.remove('um'); k.style.stroke = '#07C160';
+  const set = () => { $('uhrZahl').textContent = Math.max(rest, 0); k.style.strokeDashoffset = 157.1 * (1 - Math.max(rest, 0) / c.zeit); if (rest <= 0) { $('uhr').classList.add('um'); k.style.stroke = '#FA5151'; } };
+  set(); clearInterval(aufTimer); aufTimer = setInterval(() => { if (!pausiert) { rest--; set(); } }, 1000);
+}
+$('weiter').onclick = () => { clearInterval(aufTimer); alleVideosStopp(); wiederholung++; pausiert = false; if (quelle) try { quelle.onended = null; quelle.stop(); } catch (e) {} document.querySelectorAll('.spricht').forEach(e => e.classList.remove('spricht')); $('becker').classList.remove('gross'); naechster(); };
+$('hilfeKnopf').onclick = () => { hilfeAn = !hilfeAn; $('aufgabe').classList.toggle('hilfe-zu', !hilfeAn); $('hilfeKnopf').textContent = hilfeAn ? 'Hilfen ausblenden' : 'Hilfen zeigen'; };
+$('nochmal').onclick = () => {
+  if (idx < 0 || idx >= CLIPS.length) return;
+  if (laeuft) { const { c, res } = laeuft; quelleStarten(c, () => { laeuft = null; res(); }); }   // läuft gerade: von vorn
+  else wiederholen();                                                                              // Antwortzeit: Abschnitt noch einmal
+};
+$('utKnopf').onclick = () => { utAn = !utAn; $('utKnopf').classList.toggle('akt', utAn); $('ut').classList.toggle('an', utAn); };
+$('auflegen').onclick = () => $('aufDialog').classList.add('an');
+$('neinAuf').onclick = () => $('aufDialog').classList.remove('an');
+$('jaAuf').onclick = () => { $('aufDialog').classList.remove('an'); beenden(); };
+
+function beenden() {
+  clearInterval(uhrTimer); clearInterval(aufTimer); alleVideosStopp();
+  if (quelle) try { quelle.onended = null; quelle.stop(); } catch (e) {}
+  $('eZeit').textContent = 'Dauer ' + mmss((Date.now() - start0) / 1000);
+  const fertig = () => {
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    if (teile.length) {
+      const typ = teile[0].type || 'audio/webm'; const blob = new Blob(teile, { type: typ });
+      const url = URL.createObjectURL(blob); $('eAudio').src = url;
+      const d = new Date(); const ext = typ.includes('mp4') ? 'm4a' : 'webm';
+      datei = { url, name: `Videoanruf-Zhou-ayi-${d.getDate()}-${d.getMonth() + 1}.${ext}` };
+    } else { $('eHinweis').textContent = 'Es wurde nichts aufgenommen (kein Mikrofon).'; $('speichern').disabled = true; }
+    zeige('ende');
+  };
+  if (rec && rec.state !== 'inactive') { rec.onstop = fertig; rec.stop(); } else fertig();
+}
+$('speichern').onclick = () => { if (!datei) return; const a = document.createElement('a'); a.href = datei.url; a.download = datei.name; document.body.appendChild(a); a.click(); a.remove(); };
+$('nochmalAlles').onclick = () => location.reload();
+</script>
+</body>
+</html>
