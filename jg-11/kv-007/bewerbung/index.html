@@ -164,7 +164,7 @@ button { font: inherit; border: 0; cursor: pointer; }
  </div>
 </div>
 
-<script src="clips.js?v=2"></script>
+<script src="clips.js?v=3"></script>
 <script>
 const PADLET = 'https://padlet.com/Smartuptake/chinesisch-at-dsp-jgst-10-11-sj-2025-26-2026-27-41zcpkok5doazgk9';
 const LOGO = '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" rx="18" fill="#C8102E"/><circle cx="50" cy="50" r="40" fill="none" stroke="#F6C445" stroke-width="2.5"/><path d="M50,16 l3,6 h-6z" fill="#F6C445"/><path d="M30,34 Q50,20 70,34 Z" fill="#1E5AA8"/><rect x="34" y="34" width="32" height="7" fill="#F6C445"/><path d="M24,49 Q50,33 76,49 Z" fill="#1E5AA8"/><rect x="29" y="49" width="42" height="7" fill="#F6C445"/><path d="M19,64 Q50,46 81,64 Z" fill="#1E5AA8"/><rect x="24" y="64" width="52" height="8" fill="#F6C445"/><rect x="18" y="72" width="64" height="5" fill="#fff"/><text x="50" y="91" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="PingFang SC, sans-serif">北京欢迎你</text></svg>';
@@ -209,9 +209,9 @@ $('bereit').onclick = async () => {
   schritt(); n--;
   // Ton und Video vollständig vorladen (langsames Netz: lieber einmal warten als ruckeln)
   await Promise.all(CLIPS.map(async c => {
-    try { const r = await fetch(`audio/${c.nr}.mp3?v=2`); puffer[c.nr] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('Ton', c.nr, e); }
+    try { const r = await fetch(`audio/${c.nr}.mp3?v=3`); puffer[c.nr] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('Ton', c.nr, e); }
     schritt();
-    try { const r = await fetch(`video/${c.nr}.mp4?v=2`); videoBauen(c, URL.createObjectURL(await r.blob())); } catch (e) { console.warn('Video', c.nr, e); }
+    try { const r = await fetch(`video/${c.nr}.mp4?v=3`); videoBauen(c, URL.createObjectURL(await r.blob())); } catch (e) { console.warn('Video', c.nr, e); }
     schritt();
   }));
   // Standbilder vor dem ersten Abspielen: Frau Zhōu (1a), Herr Becker (7)

@@ -56,14 +56,14 @@ const CLIPS = [
   "nr": "4",
   "titel": "Frage 4: Warum dieser Job?",
   "wer": "zhou",
-  "py": "Yǒu yìsi! Nà nǐ wèishénme xiǎng zài Běijīng dāng dǎoyóu? Nǐ qù guo Gùgōng hé Chángchéng ma?",
-  "de": "Interessant! Und warum möchtest du in Peking als Stadtführer/in arbeiten? Warst du schon im Kaiserpalast und auf der Großen Mauer?",
-  "auftrag": "begründen",
-  "zeit": 45,
+  "py": "Yǒu yìsi! Nà nǐ wèishénme xiǎng zài Běijīng dāng dǎoyóu? Nǐ qù guo Gùgōng hé Chángchéng ma? Nǐ juéde zěnmeyàng?",
+  "de": "Interessant! Und warum möchtest du in Peking als Stadtführer/in arbeiten? Warst du schon im Kaiserpalast und auf der Großen Mauer? Wie fandest du es?",
+  "auftrag": "begründen und erzählen",
+  "zeit": 50,
   "hilfen": [
    "Yīnwèi …, suǒyǐ …",
-   "Suīrán …, dànshì …",
-   "Wǒ qù guo … / Wǒ hái méi qù guo …"
+   "Wǒ qù guo …, wǒ juéde … hěn …",
+   "Wǒ hái méi qù guo …, dànshì …"
   ]
  },
  {
