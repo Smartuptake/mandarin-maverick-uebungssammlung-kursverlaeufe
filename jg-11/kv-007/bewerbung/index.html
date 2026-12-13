@@ -95,6 +95,15 @@ button { font: inherit; border: 0; cursor: pointer; }
 .dialog.an { display: flex; }
 .dialog .karte { color: #111; text-align: center; }
 .dialog .af-unten { margin-top: 12px; }
+
+.wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 10px; }
+.wahl .weg { border: 2px solid #07C160; background: #fff; border-radius: 14px; padding: 14px 10px; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 4px; align-items: center; color: #111; }
+.wahl .weg b { font-size: 20px; color: #07A653; } .wahl .weg span { font-size: 13px; color: #555; line-height: 1.3; }
+.wahl .weg.profi { border-color: #2271FF; } .wahl .weg.profi b { color: #2271FF; }
+.wahl .weg.gewaehlt { background: #F0FFF6; box-shadow: 0 0 0 3px rgba(7,193,96,.25); } .wahl .weg.profi.gewaehlt { background: #EEF4FF; box-shadow: 0 0 0 3px rgba(34,113,255,.25); }
+.wahl .weg:disabled { opacity: .75; cursor: default; }
+.stufe { font-size: 11px; font-weight: 700; color: #fff; background: rgba(255,255,255,.25); border-radius: 6px; padding: 1px 6px; vertical-align: middle; }
+.chip.de { font-family: inherit; }
 </style>
 </head>
 <body>
@@ -107,10 +116,14 @@ button { font: inherit; border: 0; cursor: pointer; }
   <p>Gleich ruft dich <b>Frau Zhōu</b> von „Běijīng huānyíng nǐ“ an.</p>
   <ul>
    <li>Kopfhörer auf, ruhigen Platz suchen</li>
-   <li>Vorbereitungsblatt bereitlegen</li>
+   <li>Arbeitsblatt mit deinen Wörtern bereitlegen</li>
    <li>Mikrofon erlauben – das Gespräch wird aufgenommen</li>
   </ul>
-  <div><button class="knopf" id="bereit">Ich bin bereit</button></div>
+  <div class="wahl">
+   <button class="weg" data-stufe="basis"><b>Basis</b><span>Hilfen als Satzanfänge in Pinyin</span></button>
+   <button class="weg profi" data-stufe="profi"><b>Profi</b><span>nur deutsche Stichwörter</span></button>
+  </div>
+  <div class="hinweis" id="ladeText" style="text-align:center;min-height:1.4em">Wähle deinen Weg – dann geht es los.</div>
  </div>
 
  <!-- Klingeln -->
@@ -128,7 +141,7 @@ button { font: inherit; border: 0; cursor: pointer; }
  <!-- Anruf -->
  <div class="screen" id="call">
   <div class="haupt" id="haupt"></div>
-  <div class="kopfzeile"><div class="kz-name">Zhōu āyí <span class="aufn" id="aufnBadge" style="display:none">Aufnahme</span></div><div class="kz-zeit" id="zeit">00:00</div></div>
+  <div class="kopfzeile"><div class="kz-name">Zhōu āyí <span class="aufn" id="aufnBadge" style="display:none">Aufnahme</span> <span class="stufe" id="stufeBadge"></span></div><div class="kz-zeit" id="zeit">00:00</div></div>
   <div class="selbst"><video id="cam" autoplay playsinline muted></video><div class="ich" id="ich">Du</div></div>
   <div class="becker" id="becker"><div id="beckerBild"></div><div class="bn">Herr Becker</div></div>
   <div class="ut" id="ut"></div>
@@ -158,13 +171,13 @@ button { font: inherit; border: 0; cursor: pointer; }
   <div class="karte"><h3>2 · Speichern</h3><button class="knopf" id="speichern" style="width:100%">Aufnahme speichern</button>
    <div class="hinweis" style="margin-top:6px">Die Datei landet in „Dateien“ (iPad) bzw. „Downloads“.</div></div>
   <div class="karte"><h3>3 · Auf Padlet hochladen</h3><a class="padlet" id="padlet" target="_blank" rel="noopener">Padlet öffnen</a>
-   <div class="hinweis" style="margin-top:6px">Neuer Beitrag → Datei anhängen → deine Aufnahme. Titel: dein Vorname + „Videoanruf“.</div></div>
+   <div class="hinweis" style="margin-top:6px">Neuer Beitrag → Datei anhängen → deine Aufnahme. Titel: dein Vorname + „Basis“ oder „Profi“.</div></div>
   <div class="karte"><h3>4 · Kurz nachdenken</h3><ol><li>Welche Frage war leicht, welche schwer?</li><li>Was sagst du beim nächsten Mal anders?</li></ol></div>
   <button class="knopf grau" id="nochmalAlles">Noch einmal anrufen lassen</button>
  </div>
 </div>
 
-<script src="clips.js?v=4"></script>
+<script src="clips.js?v=5"></script>
 <script>
 const PADLET = 'https://padlet.com/Smartuptake/chinesisch-at-dsp-jgst-10-11-sj-2025-26-2026-27-41zcpkok5doazgk9';
 const LOGO = '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" rx="18" fill="#C8102E"/><circle cx="50" cy="50" r="40" fill="none" stroke="#F6C445" stroke-width="2.5"/><path d="M50,16 l3,6 h-6z" fill="#F6C445"/><path d="M30,34 Q50,20 70,34 Z" fill="#1E5AA8"/><rect x="34" y="34" width="32" height="7" fill="#F6C445"/><path d="M24,49 Q50,33 76,49 Z" fill="#1E5AA8"/><rect x="29" y="49" width="42" height="7" fill="#F6C445"/><path d="M19,64 Q50,46 81,64 Z" fill="#1E5AA8"/><rect x="24" y="64" width="52" height="8" fill="#F6C445"/><rect x="18" y="72" width="64" height="5" fill="#fff"/><text x="50" y="91" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="PingFang SC, sans-serif">北京欢迎你</text></svg>';
@@ -191,6 +204,7 @@ function videoStopp(nr) { const v = VID[nr]; if (v) { v._spielt = false; v.pause
 function alleVideosStopp() { Object.values(VID).forEach(v => { v.onended = null; v._spielt = false; v.pause(); }); }
 function zeige(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
 
+let stufe = 'basis';
 let ctx, ziel, rec, teile = [], stream, start0, uhrTimer, idx = -1, quelle, puffer = {}, utAn = false, hilfeAn = true, aufTimer, datei;
 const ICH_BECKER = CLIPS.findIndex(c => c.nr === '6');
 
@@ -202,9 +216,12 @@ function klingeln() {
   for (let r = 0; r < 12; r++) { const b = t + r * 2.2; [880, 1175, 988, 1319].forEach((f, i) => ton(f, b + i * .16, .35)); }
   klingel = k;
 }
-$('bereit').onclick = async () => {
-  ctx = new AudioContext();
-  const k = $('bereit'); k.disabled = true; let n = 0; const gesamt = CLIPS.length * 2;
+document.querySelectorAll('.wahl .weg').forEach(b => b.onclick = () => bereit(b.dataset.stufe));
+async function bereit(s) {
+  stufe = s; ctx = new AudioContext();
+  document.querySelectorAll('.wahl .weg').forEach(b => { b.disabled = true; b.classList.toggle('gewaehlt', b.dataset.stufe === s); });
+  $('stufeBadge').textContent = s === 'profi' ? 'Profi' : 'Basis';
+  const k = $('ladeText'); let n = 0; const gesamt = CLIPS.length * 2;
   const schritt = () => { n++; k.textContent = `Verbindung wird aufgebaut … ${Math.round(100 * n / gesamt)} %`; };
   schritt(); n--;
   // Ton und Video vollständig vorladen (langsames Netz: lieber einmal warten als ruckeln)
@@ -216,9 +233,9 @@ $('bereit').onclick = async () => {
   }));
   // Standbilder vor dem ersten Abspielen: Frau Zhōu (1a), Herr Becker (7)
   videoZeigen(CLIPS[0].nr, false); const b0 = CLIPS.find(c => c.wer === 'becker'); if (b0) videoZeigen(b0.nr, false);
-  k.disabled = false; k.textContent = 'Ich bin bereit';
+  document.querySelectorAll('.wahl .weg').forEach(b => b.disabled = false); k.textContent = 'Wähle deinen Weg – dann geht es los.';
   zeige('ring'); klingeln();
-};
+}
 $('ablehnen').onclick = () => { klingel && klingel.close(); zeige('start'); };
 $('annehmen').onclick = async () => {
   klingel && klingel.close(); videosFreischalten();
@@ -295,7 +312,8 @@ async function naechster() {
 }
 function aufgabe(c) {
   $('afA').textContent = c.auftrag.replace(/^./, m => m.toUpperCase());
-  $('chips').innerHTML = c.hilfen.map(h => `<span class="chip">${h}</span>`).join('');
+  const hl = stufe === 'profi' && c.profi && c.profi.length ? c.profi : c.hilfen;
+  $('chips').innerHTML = hl.map(h => `<span class="chip${stufe === 'profi' ? ' de' : ''}">${h}</span>`).join('');
   $('aufgabe').classList.toggle('hilfe-zu', !hilfeAn); $('aufgabe').classList.add('an'); $('call').classList.add('mitAufgabe');
   let rest = c.zeit; const k = $('uhrKreis'); $('uhr').classList.remove('um'); k.style.stroke = '#07C160';
   const set = () => { $('uhrZahl').textContent = Math.max(rest, 0); k.style.strokeDashoffset = 157.1 * (1 - Math.max(rest, 0) / c.zeit); if (rest <= 0) { $('uhr').classList.add('um'); k.style.stroke = '#FA5151'; } };
@@ -323,7 +341,7 @@ function beenden() {
       const typ = teile[0].type || 'audio/webm'; const blob = new Blob(teile, { type: typ });
       const url = URL.createObjectURL(blob); $('eAudio').src = url;
       const d = new Date(); const ext = typ.includes('mp4') ? 'm4a' : 'webm';
-      datei = { url, name: `Videoanruf-Zhou-ayi-${d.getDate()}-${d.getMonth() + 1}.${ext}` };
+      datei = { url, name: `Videoanruf-Zhou-ayi-${stufe === 'profi' ? 'Profi' : 'Basis'}-${d.getDate()}-${d.getMonth() + 1}.${ext}` };
     } else { $('eHinweis').textContent = 'Es wurde nichts aufgenommen (kein Mikrofon).'; $('speichern').disabled = true; }
     zeige('ende');
   };

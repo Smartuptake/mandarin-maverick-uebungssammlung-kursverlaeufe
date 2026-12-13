@@ -7,7 +7,8 @@ const CLIPS = [
   "de": "Hallo! Ich bin Frau Zhōu von „Běijīng huānyíng nǐ“. Danke, dass du dich meldest! Heute lernen wir uns erst einmal kennen.",
   "auftrag": "",
   "zeit": 0,
-  "hilfen": []
+  "hilfen": [],
+  "profi": []
  },
  {
   "nr": "1b",
@@ -20,9 +21,13 @@ const CLIPS = [
   "hilfen": [
    "Wǒ jiào …",
    "Wǒ jīnnián … suì.",
+   "Wǒ shàng shíyī niánjí.",
    "Wǒ zhù zài …",
    "Wǒ xǐhuan …",
    "Wǒ huì shuō …"
+  ],
+  "profi": [
+   "Name · Alter · Klasse · Wohnort · Hobbys · Sprachen"
   ]
  },
  {
@@ -35,8 +40,15 @@ const CLIPS = [
   "zeit": 45,
   "hilfen": [
    "Gāozhōng bìyè yǐhòu, wǒ dǎsuàn …",
-   "Wǒ xiǎng xué …",
+   "shàng dàxué · liúxué · dāng shíxíshēng · dǎgōng",
+   "Wǒ xiǎng xué … zhuānyè.",
+   "Wǒ hái zài kǎolǜ.",
    "Yàoshi …, wǒ jiù …"
+  ],
+  "profi": [
+   "Plan nach dem Abitur",
+   "Studium? Welches Fach?",
+   "Wenn …, dann …"
   ]
  },
  {
@@ -49,7 +61,12 @@ const CLIPS = [
   "zeit": 40,
   "hilfen": [
    "Wǒ jiānglái xiǎng dāng …",
+   "Wǒ de mèngxiǎng shì …",
    "Yīnwèi …, suǒyǐ …"
+  ],
+  "profi": [
+   "Traumberuf",
+   "Grund: weil …, deshalb …"
   ]
  },
  {
@@ -61,9 +78,15 @@ const CLIPS = [
   "auftrag": "begründen und erzählen",
   "zeit": 50,
   "hilfen": [
-   "Yīnwèi …, suǒyǐ …",
+   "Yīnwèi wǒ hěn xǐhuan Běijīng, suǒyǐ …",
    "Wǒ qù guo …, wǒ juéde … hěn …",
-   "Wǒ hái méi qù guo …, dànshì …"
+   "Wǒ hái méi qù guo …, dànshì …",
+   "hěn yǒu yìsi · hěn piàoliang · rén hěn duō"
+  ],
+  "profi": [
+   "Warum dieser Job?",
+   "Schon dort gewesen? Wie war es?",
+   "Noch nicht dort gewesen, aber …"
   ]
  },
  {
@@ -76,7 +99,10 @@ const CLIPS = [
   "zeit": 30,
   "hilfen": [
    "Yàoshi xià yǔ, wǒ jiù dài kèrén qù …",
-   "kàn diànyǐng · fànguǎn · bówùguǎn"
+   "kàn diànyǐng · fànguǎn · bówùguǎn · shāngchǎng"
+  ],
+  "profi": [
+   "Wenn es regnet, dann … · wohin?"
   ]
  },
  {
@@ -87,7 +113,8 @@ const CLIPS = [
   "de": "Gut, jetzt testen wir die Arbeit als Stadtführer/in. Das ist Herr Becker, ein Gast aus Deutschland. Er spricht kein Chinesisch. Er hat ein paar Fragen. Bitte hilf ihm!",
   "auftrag": "",
   "zeit": 0,
-  "hilfen": []
+  "hilfen": [],
+  "profi": []
  },
  {
   "nr": "7",
@@ -98,9 +125,14 @@ const CLIPS = [
   "auftrag": "Mittlung ins Chinesische: Frau Zhōu fragen",
   "zeit": 30,
   "hilfen": [
-   "Tā xiǎng qù …",
+   "Tā jīntiān xiàwǔ xiǎng qù …",
    "Zuò dìtiě háishi dǎchē?",
    "Yào duō cháng shíjiān?"
+  ],
+  "profi": [
+   "Ziel und Zeit",
+   "U-Bahn oder Taxi?",
+   "Dauer?"
   ]
  },
  {
@@ -111,7 +143,8 @@ const CLIPS = [
   "de": "Mit der U-Bahn kommt man gut zum Kaiserpalast. Von hier zur U-Bahn-Station sind es etwa fünf Minuten zu Fuß. Linie 1 nehmen und an der Station Tiān'ānmén Ost aussteigen. Mit der U-Bahn dauert es etwa 20 Minuten.",
   "auftrag": "",
   "zeit": 0,
-  "hilfen": []
+  "hilfen": [],
+  "profi": []
  },
  {
   "nr": "8b",
@@ -126,6 +159,9 @@ const CLIPS = [
    "Wie weit zur Station?",
    "Welche Linie, wo aussteigen?",
    "Wie lange?"
+  ],
+  "profi": [
+   "Empfehlung + Grund"
   ]
  },
  {
@@ -139,7 +175,13 @@ const CLIPS = [
   "hilfen": [
    "Tā bù shūfu.",
    "Fùjìn yǒu yàodiàn ma?",
-   "Gùgōng lí jiǔdiàn yuǎn ma?"
+   "Gùgōng lí jiǔdiàn yuǎn ma?",
+   "Tā kěyǐ zǒulù huí jiǔdiàn ma?"
+  ],
+  "profi": [
+   "Ihm geht es nicht gut",
+   "Apotheke in der Nähe?",
+   "abends zu Fuß zurück?"
   ]
  },
  {
@@ -150,7 +192,8 @@ const CLIPS = [
   "de": "In der Nähe des Hotels gibt es eine Apotheke: rausgehen, nach links, etwa 50 Meter, sie ist neben dem Krankenhaus.",
   "auftrag": "",
   "zeit": 0,
-  "hilfen": []
+  "hilfen": [],
+  "profi": []
  },
  {
   "nr": "10b",
@@ -164,6 +207,9 @@ const CLIPS = [
    "Apotheke: wo?",
    "Zu Fuß zurück?",
    "Was empfiehlt Frau Zhōu?"
+  ],
+  "profi": [
+   "Apotheke · Rückweg"
   ]
  },
  {
@@ -174,6 +220,7 @@ const CLIPS = [
   "de": "Super! Dein Chinesisch ist gut, und du kannst Gästen gut helfen. Danke! Wir schreiben dir morgen auf WeChat. Auf Wiedersehen!",
   "auftrag": "",
   "zeit": 0,
-  "hilfen": []
+  "hilfen": [],
+  "profi": []
  }
 ];
