@@ -109,7 +109,7 @@ const CLIPS = [
   "nr": "6",
   "titel": "Praxistest: Auftakt",
   "wer": "zhou",
-  "py": "Hǎo, xiànzài wǒmen shì yīxià dǎoyóu de gōngzuò. Zhè shì Becker, tā shì Déguó kèrén. Tā bù huì shuō Zhōngwén. Tā yǒu jǐ ge wèntí. Qǐng nǐ bāng tā!",
+  "py": "Hǎo, xiànzài wǒmen shì yīxià dǎoyóu de gōngzuò. Zhè shì Becker xiānsheng, tā shì Déguó kèrén. Tā bù huì shuō Zhōngwén. Tā yǒu jǐ ge wèntí. Qǐng nǐ bāng tā!",
   "de": "Gut, jetzt testen wir die Arbeit als Stadtführer/in. Das ist Herr Becker, ein Gast aus Deutschland. Er spricht kein Chinesisch. Er hat ein paar Fragen. Bitte hilf ihm!",
   "auftrag": "",
   "zeit": 0,
