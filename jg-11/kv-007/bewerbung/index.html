@@ -58,6 +58,7 @@ button { font: inherit; border: 0; cursor: pointer; }
 .ut.an { display: block; }
 #call.mitAufgabe .ut { bottom: auto; top: 250px; left: 14px; right: 120px; font-size: 15px; }
 .leiste { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 10px 30px; display: flex; justify-content: space-around; align-items: flex-start; background: linear-gradient(0deg, rgba(0,0,0,.7), transparent); z-index: 8; }
+.rund.tempo { font: 700 15px var(--mm-text, sans-serif); color: #fff; } .lk.akt .rund.tempo { color: #111; }
 .lk { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: #ddd; background: none; }
 .lk .rund { width: 56px; height: 56px; background: rgba(255,255,255,.22); }
 .lk .rund svg { width: 26px; height: 26px; }
@@ -155,6 +156,7 @@ button { font: inherit; border: 0; cursor: pointer; }
   </div>
   <div class="leiste">
    <button class="lk" id="nochmal"><span class="rund"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg></span>Nochmal hören</button>
+   <button class="lk" id="tempoKnopf"><span class="rund tempo" id="tempoZahl">1×</span>Tempo</button>
    <button class="lk" id="utKnopf"><span class="rund"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h4M13 11h4M7 15h7"/></svg></span>Untertitel</button>
    <button class="lk auf" id="auflegen"><span class="rund"><svg viewBox="0 0 24 24"><path d="M3 15c5-5 13-5 18 0l-2.5 2.5-3-1.5v-2.5a11 11 0 0 0-7 0V16l-3 1.5z" fill="#fff"/></svg></span>Auflegen</button>
   </div>
@@ -177,7 +179,7 @@ button { font: inherit; border: 0; cursor: pointer; }
  </div>
 </div>
 
-<script src="clips.js?v=6"></script>
+<script src="clips.js?v=7"></script>
 <script>
 const PADLET = 'https://padlet.com/Smartuptake/chinesisch-at-dsp-jgst-10-11-sj-2025-26-2026-27-41zcpkok5doazgk9';
 const LOGO = '<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" rx="18" fill="#C8102E"/><circle cx="50" cy="50" r="40" fill="none" stroke="#F6C445" stroke-width="2.5"/><path d="M50,16 l3,6 h-6z" fill="#F6C445"/><path d="M30,34 Q50,20 70,34 Z" fill="#1E5AA8"/><rect x="34" y="34" width="32" height="7" fill="#F6C445"/><path d="M24,49 Q50,33 76,49 Z" fill="#1E5AA8"/><rect x="29" y="49" width="42" height="7" fill="#F6C445"/><path d="M19,64 Q50,46 81,64 Z" fill="#1E5AA8"/><rect x="24" y="64" width="52" height="8" fill="#F6C445"/><rect x="18" y="72" width="64" height="5" fill="#fff"/><text x="50" y="91" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="PingFang SC, sans-serif">北京欢迎你</text></svg>';
@@ -226,10 +228,13 @@ async function bereit(s) {
   schritt(); n--;
   // Ton und Video vollständig vorladen (langsames Netz: lieber einmal warten als ruckeln)
   await Promise.all(CLIPS.map(async c => {
-    try { const r = await fetch(`audio/${c.nr}.mp3?v=6`); puffer[c.nr] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('Ton', c.nr, e); }
+    try { const r = await fetch(`audio/${c.nr}.mp3?v=7`); puffer[c.nr] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('Ton', c.nr, e); }
     schritt();
-    try { const r = await fetch(`video/${c.nr}.mp4?v=6`); videoBauen(c, URL.createObjectURL(await r.blob())); } catch (e) { console.warn('Video', c.nr, e); }
+    try { const r = await fetch(`video/${c.nr}.mp4?v=7`); videoBauen(c, URL.createObjectURL(await r.blob())); } catch (e) { console.warn('Video', c.nr, e); }
     schritt();
+  }));
+  CLIPS.forEach(c => [85, 70].forEach(async t => {
+    try { const r = await fetch(`audio/${c.nr}-t${t}.mp3?v=7`); puffer[`${c.nr}-t${t}`] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) {}
   }));
   // Standbilder vor dem ersten Abspielen: Frau Zhōu (1a), Herr Becker (7)
   videoZeigen(CLIPS[0].nr, false); const b0 = CLIPS.find(c => c.wer === 'becker'); if (b0) videoZeigen(b0.nr, false);
@@ -261,11 +266,14 @@ const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Mat
 
 // Ein Abspieler für alles: der laufende Clip kann jederzeit neu gestartet werden, ohne dass der Ablauf hängen bleibt.
 let laeuft = null, wiederholung = 0, pausiert = false;
+// Sprechtempo (Stefan 13.12.2026): 1 · 0,85 · 0,7 – Video per playbackRate (Tonhöhe bleibt), Aufnahme-Ton aus vorberechneten langsamen Fassungen
+const TEMPI = [1, 0.85, 0.7]; let tempo = 1;
+function tonPuffer(nr) { return tempo === 1 ? puffer[nr] : (puffer[`${nr}-t${Math.round(tempo * 100)}`] || puffer[nr]); }
 function quelleStarten(c, fertig) {
   if (quelle) try { quelle.onended = null; quelle.stop(); } catch (e) {}
   quelle = null; alleVideosStopp();
   document.querySelectorAll('.spricht').forEach(e => e.classList.remove('spricht'));
-  const b = puffer[c.nr], v = VID[c.nr]; const el = c.wer === 'becker' ? $('becker') : $('haupt');
+  const b = tonPuffer(c.nr), v = VID[c.nr]; const el = c.wer === 'becker' ? $('becker') : $('haupt');
   $('ut').innerHTML = c.wer === 'becker' ? c.de : c.py; $('ut').classList.toggle('an', utAn);
   $('becker').classList.toggle('gross', c.wer === 'becker');
   el.classList.add('spricht');
@@ -274,15 +282,18 @@ function quelleStarten(c, fertig) {
   // Ton-Puffer: still in die Aufnahme; nur hörbar, wenn es kein Video gibt oder das Video nicht mit Ton starten darf
   const pufferStarten = hoerbar => {
     if (!b) return null; const q = ctx.createBufferSource(); q.buffer = b;
+    if (b === puffer[c.nr] && tempo !== 1) q.playbackRate.value = tempo;   // Ersatz, falls langsame Fassung (noch) fehlt
     if (ziel) q.connect(ziel); if (hoerbar) { q.connect(ctx.destination); q.onended = ende; }
     q.start(); quelle = q; return q;
   };
   if (!v) { if (!pufferStarten(true)) setTimeout(ende, 2000); return; }
   v.onended = ende;
+  v.preservesPitch = true; v.webkitPreservesPitch = true; v.defaultPlaybackRate = tempo; v.playbackRate = tempo;
   const p = videoZeigen(c.nr, true);
+  v.playbackRate = tempo;
   pufferStarten(false);
   if (p) p.catch(() => {   // Ton im Video blockiert: stumm abspielen, Ton aus dem Puffer
-    if (fertigGemeldet) return; v.muted = true; v.play().catch(() => {});
+    if (fertigGemeldet) return; v.muted = true; v.playbackRate = tempo; v.play().catch(() => {});
     if (quelle) try { quelle.stop(); } catch (e) {} pufferStarten(true);
   });
 }
@@ -325,6 +336,11 @@ $('nochmal').onclick = () => {
   if (idx < 0 || idx >= CLIPS.length) return;
   if (laeuft) { const { c, res } = laeuft; quelleStarten(c, () => { laeuft = null; res(); }); }   // läuft gerade: von vorn
   else wiederholen();                                                                              // Antwortzeit: Abschnitt noch einmal
+};
+$('tempoKnopf').onclick = () => {
+  tempo = TEMPI[(TEMPI.indexOf(tempo) + 1) % TEMPI.length];
+  $('tempoZahl').textContent = String(tempo).replace('.', ',') + '×'; $('tempoKnopf').classList.toggle('akt', tempo !== 1);
+  Object.values(VID).forEach(v => { v.defaultPlaybackRate = tempo; if (v._spielt) v.playbackRate = tempo; });
 };
 $('utKnopf').onclick = () => { utAn = !utAn; $('utKnopf').classList.toggle('akt', utAn); $('ut').classList.toggle('an', utAn); };
 $('auflegen').onclick = () => $('aufDialog').classList.add('an');
