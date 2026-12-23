@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Uhr zum Verstellen · Kursverlauf 004 · Mandarin Maverick</title><link rel="icon" href="../../../assets/logo/mm-logo-symbol-color.svg" type="image/svg+xml">
+<style>
+:root{--t:#039A9A;--py:#2271FF;--hz:#B02418;--g:#5C5C5C}
+*{box-sizing:border-box}body{margin:0;font-family:"Nunito","Helvetica Neue",Arial,sans-serif;color:#222;background:#F6F8F8}
+header{background:var(--t);color:#fff;padding:14px 16px;text-align:center}h1{margin:0;font-size:1.3rem}header p{margin:4px 0 0}
+main{max-width:1000px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+#uhr{width:100%;max-width:min(520px,72vh);display:block;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.zeiger{cursor:grab}.zeiger:active{cursor:grabbing}.zeiger:focus{outline:none}.zeiger:focus .strich{stroke-dasharray:none;filter:drop-shadow(0 0 3px #F5B83D)}
+.karte{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.1);margin-bottom:14px}
+.frage{font-size:1.25rem;line-height:1.5}.py{color:var(--py)}.hz{color:var(--hz);font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:1.2em}
+#dig{font:700 2.6rem Menlo,Consolas,monospace;background:#1F2A2A;color:#7CF5E4;border-radius:10px;padding:4px 16px;display:inline-block}
+.reihe{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;border:1.5px solid var(--t);background:#fff;color:#067474;border-radius:22px;padding:9px 16px;cursor:pointer;min-height:44px}
+button.an,button.haupt{background:#067F7F;color:#fff}button:focus-visible{outline:3px solid #F5B83D;outline-offset:2px}
+#loesung{margin:0;padding:0;list-style:none;font-size:1.2rem;line-height:1.45}#loesung li{padding:7px 0;border-bottom:1px solid #E3EAEA}#loesung li:last-child{border:0}
+.weg{visibility:hidden}.klein{color:var(--g);font-size:.95rem;margin:0 0 8px}
+@media(max-width:760px){main{grid-template-columns:1fr}#uhr{max-width:min(380px,88vw)}}
+</style></head><body>
+<header><h1>Die Uhr zum Verstellen</h1><p>Kursverlauf 004 · Lernschritt 1</p></header>
+<main><div><svg id="uhr" viewBox="0 0 400 400" role="group" aria-label="Uhr mit zwei verschiebbaren Zeigern"></svg></div>
+<div>
+<div class="karte"><p class="klein">Eine Person stellt die Zeiger, die anderen nennen die Uhrzeit.</p>
+<div class="frage"><span class="py">Qǐngwèn, xiànzài jǐ diǎn?</span><br><span class="hz">请问，现在几点？</span></div></div>
+<div class="karte"><div class="reihe" id="tz" role="group" aria-label="Tageshälfte"><button data-h="0" class="an">0 bis 12 Uhr</button><button data-h="12">12 bis 24 Uhr</button></div>
+<div class="reihe" style="margin-top:10px" id="raster" role="group" aria-label="Schritte"><button data-r="5" class="an">5-Minuten-Schritte</button><button data-r="1">jede Minute</button></div></div>
+<div class="karte"><div class="reihe" style="margin-bottom:12px"><button id="zufall" class="haupt">Neue Uhrzeit</button><button id="zeigdig" aria-pressed="false">Digitaluhr zeigen</button><button id="zeig" aria-pressed="false">Lösung zeigen</button></div>
+<div id="dig" class="weg"></div><ul id="loesung" class="weg" aria-live="polite"></ul></div>
+</div></main>
+<script>
+const PZ=['líng','yī','èr','sān','sì','wǔ','liù','qī','bā','jiǔ','shí'],HZ='零一二三四五六七八九十';
+const zp=n=>n<=10?PZ[n]:(n<20?'':PZ[Math.floor(n/10)])+'shí'+(n%10?(n%10===2?"'":'')+PZ[n%10]:''),zh=n=>n<=10?HZ[n]:(n<20?'':HZ[Math.floor(n/10)])+'十'+(n%10?HZ[n%10]:'');
+const stP=h=>h===2?'liǎng':zp(h),stH=h=>h===2?'两':zh(h),zwoelf=h=>h%12===0?12:h%12;
+function tageszeit(t){const h=Math.floor(t/60);return h<5||t>=1380?['yèlǐ','夜里']:h<9?['zǎoshang','早上']:h<12?['shàngwǔ','上午']:h<13?['zhōngwǔ','中午']:h<18?['xiàwǔ','下午']:['wǎnshang','晚上']}
+function saetze(t){const h=zwoelf(Math.floor(t/60)),m=t%60,n=zwoelf(h+1),[tp,th]=tageszeit(t),a=[];const P=stP(h)+' diǎn',H=stH(h)+'点';
+ if(m===0)a.push([P+' (zhōng)',H+'（钟）']);
+ else{a.push([P+' '+(m<10?'líng ':'')+zp(m)+' (fēn)',H+(m<10?'零':'')+zh(m)+'（分）']);
+ if(m===30)a.unshift([P+' bàn',H+'半']);if(m===15)a.unshift([P+' yī kè',H+'一刻']);if(m===45)a.unshift(['chà yī kè '+stP(n)+' diǎn','差一刻'+stH(n)+'点'],[P+' sān kè',H+'三刻']);
+ if(m>=50)a.push(['chà '+(60-m===2?'liǎng':zp(60-m))+' fēn '+stP(n)+' diǎn','差'+(60-m===2?'两':zh(60-m))+'分'+stH(n)+'点'])}
+ return a.map(([p,z])=>[tp+' '+p,th+z])}
+let t=7*60,schritt=5;const $=i=>document.getElementById(i),S=$('uhr'),pt=(w,r)=>[200+r*Math.sin(w*Math.PI/180),200-r*Math.cos(w*Math.PI/180)];
+let o='<circle cx="200" cy="200" r="190" fill="#fff" stroke="#039A9A" stroke-width="14"/>';
+for(let i=0;i<60;i++){const[a,b]=pt(i*6,178),[c,d]=pt(i*6,i%5?170:160);o+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#2B2B2B" stroke-width="${i%5?2:5}"/>`}
+for(let i=1;i<=12;i++){const[x,y]=pt(i*30,134);o+=`<text x="${x}" y="${y+12}" text-anchor="middle" font-weight="700" font-size="34" fill="#2B2B2B">${i}</text>`}
+o+='<g id="zh" class="zeiger" tabindex="0" role="slider" aria-label="Stundenzeiger" aria-valuemin="0" aria-valuemax="23"><line x1="200" y1="200" x2="200" y2="105" stroke="transparent" stroke-width="46"/><line class="strich" x1="200" y1="216" x2="200" y2="110" stroke="#2B2B2B" stroke-width="16" stroke-linecap="round"/><circle cx="200" cy="112" r="13" fill="#2B2B2B"/></g>'
++'<g id="zm" class="zeiger" tabindex="0" role="slider" aria-label="Minutenzeiger" aria-valuemin="0" aria-valuemax="59"><line x1="200" y1="150" x2="200" y2="40" stroke="transparent" stroke-width="46"/><line class="strich" x1="200" y1="222" x2="200" y2="56" stroke="#039A9A" stroke-width="10" stroke-linecap="round"/><circle cx="200" cy="58" r="13" fill="#039A9A"/></g><circle cx="200" cy="200" r="13" fill="#2B2B2B" pointer-events="none"/>';
+S.innerHTML=o;const ZHG=$('zh'),ZMG=$('zm');
+function male(){t=((t%1440)+1440)%1440;const h=Math.floor(t/60),m=t%60;ZHG.setAttribute('transform',`rotate(${(t%720)/2} 200 200)`);ZMG.setAttribute('transform',`rotate(${m*6} 200 200)`);
+ const d=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');$('dig').textContent=d;ZHG.setAttribute('aria-valuenow',h);ZMG.setAttribute('aria-valuenow',m);ZHG.setAttribute('aria-valuetext',h+' Uhr');ZMG.setAttribute('aria-valuetext',m+' Minuten');
+ $('loesung').innerHTML=saetze(t).map(([p,z])=>`<li><span class="py">Xiànzài ${p}.</span><br><span class="hz">现在${z}。</span></li>`).join('');
+ document.querySelectorAll('#tz button').forEach(b=>b.classList.toggle('an',(+b.dataset.h===12)===(t>=720)))}
+let zug=null;const winkel=e=>{const r=S.getBoundingClientRect();return(Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI+360)%360};
+for(const[g,n]of[[ZHG,'h'],[ZMG,'m']])g.addEventListener('pointerdown',e=>{zug=n;S.setPointerCapture(e.pointerId);e.preventDefault();verstecke()});
+S.addEventListener('pointermove',e=>{if(!zug)return;const w=winkel(e);if(zug==='m'){const m=(Math.round(w/6/schritt)*schritt)%60;let d=m-t%60;if(d>30)d-=60;if(d<-30)d+=60;const pm=t>=720;t+=d;t=((t%720)+720)%720+(pm?720:0)}
+ else{const m=t%60,pm=t>=720;t=((Math.round((w-m/2)/30)%12+12)%12)*60+m+(pm?720:0)}male()});
+for(const ev of['pointerup','pointercancel'])S.addEventListener(ev,()=>zug=null);
+ZHG.addEventListener('keydown',e=>taste(e,60));ZMG.addEventListener('keydown',e=>taste(e,schritt));
+function taste(e,d){const k={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(k){t+=k*d;male();e.preventDefault()}}
+function umschalt(b,z,an,aus){return f=>{const s=f!==undefined?f:$(z).classList.contains('weg');$(z).classList.toggle('weg',!s);$(b).textContent=s?aus:an;$(b).setAttribute('aria-pressed',s)}}
+const L=umschalt('zeig','loesung','Lösung zeigen','Lösung verbergen'),Dg=umschalt('zeigdig','dig','Digitaluhr zeigen','Digitaluhr verbergen');function verstecke(){L(false)}
+$('zeig').onclick=()=>L();$('zeigdig').onclick=()=>Dg();
+$('zufall').onclick=()=>{let n;do n=Math.floor(Math.random()*1440/schritt)*schritt;while(n===t);t=n;verstecke();male()};
+document.querySelectorAll('#tz button').forEach(b=>b.onclick=()=>{t=t%720+60*b.dataset.h;male()});
+document.querySelectorAll('#raster button').forEach(b=>b.onclick=()=>{schritt=+b.dataset.r;document.querySelectorAll('#raster button').forEach(x=>x.classList.toggle('an',x===b));t=Math.round(t/schritt)*schritt;male()});
+male();
+</script></body></html>
