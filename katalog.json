@@ -315,8 +315,8 @@
       "gruppen": [
         {
           "id": "kv-006",
-          "titel": "Kursverlauf-006",
-          "kurz": "KV-006",
+          "titel": "Kursverlauf-006, 007 und 008",
+          "kurz": "KV-006 bis 008",
           "themen": "Modalverben [[huì]] – [[néng]] – [[kěyǐ]] · Handy · [[le]] und [[guò]] · Zukunft · [[hé]]",
           "koffer": [
             {
@@ -341,7 +341,7 @@
               "beschreibung": "In diesem Koffer übst du Lernschritt 2: Was kann dein Handy? – Modalverben 会 – 能 – 可以.",
               "anzahl": 5,
               "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-006_was-kann-dein-handy_SCORM_v01.zip"
+              "scorm": "scorm/MM_KV-007_was-kann-dein-handy_SCORM_v01.zip"
             },
             {
               "id": "03-was-hast-du-in-den-ferien-ge",
@@ -365,7 +365,7 @@
               "beschreibung": "In diesem Koffer übst du Lernschritt 5: Wo ist mein Handy? – 一 … 就 …, Ergebniskomplement, 又.",
               "anzahl": 5,
               "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-006_wo-ist-mein-handy_SCORM_v01.zip"
+              "scorm": "scorm/MM_KV-007_wo-ist-mein-handy_SCORM_v01.zip"
             },
             {
               "id": "06-handy",
@@ -373,7 +373,7 @@
               "beschreibung": "In diesem Koffer übst du Lernschritt 6: Handy – Freund oder Feind? – Meinungen und „NO WORDS“.",
               "anzahl": 5,
               "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-006_handy_SCORM_v01.zip"
+              "scorm": "scorm/MM_KV-007_handy_SCORM_v01.zip"
             },
             {
               "id": "07-meine-zukunft",
@@ -381,7 +381,7 @@
               "beschreibung": "In diesem Koffer übst du Lernschritt 7: Meine Zukunft – Pläne, Wünsche und Gespräche.",
               "anzahl": 6,
               "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-006_meine-zukunft_SCORM_v01.zip"
+              "scorm": "scorm/MM_KV-008_meine-zukunft_SCORM_v01.zip"
             },
             {
               "id": "08-texte",
@@ -389,38 +389,38 @@
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 4,
               "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-006_texte_SCORM_v01.zip"
+              "scorm": "scorm/MM_KV-006-bis-008_texte_SCORM_v01.zip"
             },
             {
               "id": "09-und-dann",
-              "titel": "Lernschritt 4 (Heft 006-1): Und dann …? – Sätze verknüpfen mit 和 & Co.",
-              "beschreibung": "In diesem Koffer übst du Lernschritt 4 aus Heft 006-1: Wann darfst du 和 benutzen – und womit verbindest du sonst Sätze? Erst die Wörter, dann die Regeln, dann erzählst du selbst.",
+              "titel": "Lernschritt 4 (Heft 006): Und dann …? – Sätze verknüpfen mit 和 & Co.",
+              "beschreibung": "In diesem Koffer übst du Lernschritt 4 aus Heft 006: Wann darfst du 和 benutzen – und womit verbindest du sonst Sätze? Erst die Wörter, dann die Regeln, dann erzählst du selbst.",
               "anzahl": 9,
               "dauer": "ca. 30–45 Minuten",
               "scorm": "scorm/MM_KV-006_und-dann_SCORM_v01.zip"
             },
             {
               "id": "10-meinung-und-reden",
-              "titel": "Lernschritt 7 und 8 (Heft 006-2): Meinung sagen – und Reden ist nicht gleich reden",
+              "titel": "Lernschritt 7 und 8 (Heft 007): Meinung sagen – und Reden ist nicht gleich reden",
               "beschreibung": "In diesem Koffer übst du die Redemittel zum Debattieren aus Lernschritt 7 und die vier Rede-Verben aus Lernschritt 8.",
               "anzahl": 9,
               "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-006_meinung-und-reden_SCORM_v01.zip"
+              "scorm": "scorm/MM_KV-007_meinung-und-reden_SCORM_v01.zip"
             },
             {
               "id": "11-bald-gehts-los",
-              "titel": "Lernschritt 9 und 10 (Heft 006-3): Über die Zukunft sprechen – Bald geht's los!",
+              "titel": "Lernschritt 9 und 10 (Heft 008): Über die Zukunft sprechen – Bald geht's los!",
               "beschreibung": "In diesem Koffer übst du die Zukunft: Zeitangaben, kuài/jiù yào … le, huì, yào und die Planverben.",
               "anzahl": 10,
               "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-006_bald-gehts-los_SCORM_v01.zip"
+              "scorm": "scorm/MM_KV-008_bald-gehts-los_SCORM_v01.zip"
             }
           ]
         },
         {
           "id": "kv-007",
-          "titel": "Kursverlauf-007",
-          "kurz": "KV-007",
+          "titel": "Kursverlauf-009",
+          "kurz": "KV-009",
           "themen": "Sich fortbewegen · Unterwegs in China · Wohnen in China (2. Lernjahr)",
           "koffer": [
             {
@@ -429,7 +429,7 @@
               "beschreibung": "In diesem Koffer übst du Lernschritt 1: Wie kommst du dahin? – Verkehrsmittel, Entfernung, Fahrzeit.",
               "anzahl": 6,
               "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-007_wie-kommst-du-dahin_SCORM_v01.zip"
+              "scorm": "scorm/MM_KV-009_wie-kommst-du-dahin_SCORM_v01.zip"
             },
             {
               "id": "02-qingwen-zenme-zou",
@@ -437,7 +437,7 @@
               "beschreibung": "In diesem Koffer übst du Lernschritt 2: Qǐngwèn, … zěnme zǒu? – Nach dem Weg fragen, den Weg beschreiben.",
               "anzahl": 5,
               "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-007_qingwen-zenme-zou_SCORM_v01.zip"
+              "scorm": "scorm/MM_KV-009_qingwen-zenme-zou_SCORM_v01.zip"
             },
             {
               "id": "03-shifu-qing-tingche",
@@ -445,7 +445,7 @@
               "beschreibung": "In diesem Koffer übst du Lernschritt 3: Shīfu, qǐng tíngchē! – Taxi, U-Bahn, Leihfahrrad.",
               "anzahl": 7,
               "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-007_shifu-qing-tingche_SCORM_v01.zip"
+              "scorm": "scorm/MM_KV-009_shifu-qing-tingche_SCORM_v01.zip"
             },
             {
               "id": "04-zhe-jiu-shi-women-jia",
@@ -453,7 +453,7 @@
               "beschreibung": "In diesem Koffer übst du Lernschritt 4: Zhè jiù shì wǒmen jiā – Häuser, Wohnungen, Zimmer.",
               "anzahl": 5,
               "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-007_zhe-jiu-shi-women-ji_SCORM_v01.zip"
+              "scorm": "scorm/MM_KV-009_zhe-jiu-shi-women-ji_SCORM_v01.zip"
             },
             {
               "id": "05-mein-schulweg-mein-zimmer",
@@ -461,7 +461,7 @@
               "beschreibung": "In diesem Koffer übst du Lernschritt 5: Mein Schulweg, mein Zimmer – Anwendung (keine neuen Wörter).",
               "anzahl": 1,
               "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-007_mein-schulweg-mein-z_SCORM_v01.zip"
+              "scorm": "scorm/MM_KV-009_mein-schulweg-mein-z_SCORM_v01.zip"
             },
             {
               "id": "06-texte",
@@ -469,7 +469,7 @@
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 5,
               "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-007_texte_SCORM_v01.zip"
+              "scorm": "scorm/MM_KV-009_texte_SCORM_v01.zip"
             }
           ]
         }
