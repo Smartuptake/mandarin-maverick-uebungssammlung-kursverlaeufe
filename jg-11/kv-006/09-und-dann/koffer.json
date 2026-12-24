@@ -398,13 +398,13 @@
     "py": "Tīng hé dú.",
     "de": "Lies mit verteilten Rollen. Blende Pinyin, Hanzi oder Deutsch ein und aus."
    },
-   "situation": "Erster Schultag nach den Sommerferien in der Klasse Gāoyī (3) der Jīnghuá Zhōngxué.",
+   "situation": "Erster Schultag nach den Sommerferien in der Klasse Gāo'èr (3) der Jīnghuá Zhōngxué.",
    "zeilen": [
     {
      "sprecher": "Erzähler",
-     "py": "Wǒmen dōu shì Jīnghuá Zhōngxué gāoyī (sān) bān de xuésheng.",
-     "hz": "我们都是京华中学高一（三）班的学生。",
-     "de": "Wir sind alle Schülerinnen und Schüler der Klasse 10/3 der Jīnghuá-Mittelschule."
+     "py": "Wǒmen dōu shì Jīnghuá Zhōngxué gāo'èr (sān) bān de xuésheng.",
+     "hz": "我们都是京华中学高二（三）班的学生。",
+     "de": "Wir sind alle Schülerinnen und Schüler der Klasse 11/3 der Jīnghuá-Mittelschule."
     },
     {
      "sprecher": "Erzähler",
@@ -455,7 +455,7 @@
      "de": "Letztes Jahr war ich auch der Neue!"
     }
    ],
-   "glossen": "Jīnghuá Zhōngxué (京华中学) = Bens Schule · gāoyī (sān) bān (高一（三）班) = Klasse 10/3 · bān dào (搬到) = umziehen nach · Hànbǎo (汉堡) = Hamburg · nǔlì (努力) = fleißig · shēngcí (生词) = neue Vokabel",
+   "glossen": "Jīnghuá Zhōngxué (京华中学) = Bens Schule · gāo'èr (sān) bān (高二（三）班) = Klasse 11/3 · bān dào (搬到) = umziehen nach · Hànbǎo (汉堡) = Hamburg · nǔlì (努力) = fleißig · shēngcí (生词) = neue Vokabel",
    "audio": "audio/text-16-normal.mp3",
    "audioLangsam": "audio/text-16-langsam.mp3"
   },
@@ -540,13 +540,13 @@
     "py": "Tīng hé dú.",
     "de": "Lies mit verteilten Rollen. Blende Pinyin, Hanzi oder Deutsch ein und aus."
    },
-   "situation": "Ānān hat Geburtstag. Xiǎomíng hat die Klasse ins Kino eingeladen.",
+   "situation": "Lulu hat Geburtstag. Xiǎomíng hat die Klasse ins Kino eingeladen.",
    "zeilen": [
     {
      "sprecher": "Erzähler",
-     "py": "Shàng ge xīngqīliù shì Ānān de shēngrì. Xiǎomíng qǐng tóngxuémen qù diànyǐngyuàn kàn diànyǐng.",
-     "hz": "上个星期六是安安的生日。小明请同学们去电影院看电影。",
-     "de": "Letzten Samstag hatte Ānān Geburtstag. Xiǎomíng hat die Klasse ins Kino eingeladen."
+     "py": "Shàng ge xīngqīliù shì Lulu de shēngrì. Xiǎomíng qǐng tóngxuémen qù diànyǐngyuàn kàn diànyǐng.",
+     "hz": "上个星期六是Lulu的生日。小明请同学们去电影院看电影。",
+     "de": "Letzten Samstag hatte Lulu Geburtstag. Xiǎomíng hat die Klasse ins Kino eingeladen."
     },
     {
      "sprecher": "Erzähler",
@@ -562,18 +562,18 @@
     },
     {
      "sprecher": "Erzähler",
-     "py": "Xiǎomíng hé Ānān yǐjīng dào le.",
-     "hz": "小明和安安已经到了。",
-     "de": "Xiǎomíng und Ānān waren schon da."
+     "py": "Xiǎomíng hé Lulu yǐjīng dào le.",
+     "hz": "小明和Lulu已经到了。",
+     "de": "Xiǎomíng und Lulu waren schon da."
     },
     {
      "sprecher": "Jonas",
-     "py": "Ānān, zhù nǐ shēngrì kuàilè! Zhè shì gěi nǐ de lǐwù.",
-     "hz": "安安，祝你生日快乐！这是给你的礼物。",
-     "de": "Ānān, alles Gute zum Geburtstag! Das ist ein Geschenk für dich."
+     "py": "Lulu, zhù nǐ shēngrì kuàilè! Zhè shì gěi nǐ de lǐwù.",
+     "hz": "Lulu，祝你生日快乐！这是给你的礼物。",
+     "de": "Lulu, alles Gute zum Geburtstag! Das ist ein Geschenk für dich."
     },
     {
-     "sprecher": "Ānān",
+     "sprecher": "Lulu",
      "py": "Xièxie nǐ! Nǐ de Zhōngwén zhēn bùcuò!",
      "hz": "谢谢你！你的中文真不错！",
      "de": "Danke! Dein Chinesisch ist wirklich nicht schlecht!"
@@ -591,7 +591,7 @@
      "de": "Entschuldigung, ich bin zu spät! In der U-Bahn waren viel zu viele Leute."
     },
     {
-     "sprecher": "Lulu",
+     "sprecher": "Ānān",
      "py": "Méi guānxi, diànyǐng mǎshang kāishǐ, wǒmen jìnqu ba!",
      "hz": "没关系，电影马上开始，我们进去吧！",
      "de": "Macht nichts, der Film fängt gleich an, lasst uns reingehen!"
