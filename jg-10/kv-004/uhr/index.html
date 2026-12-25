@@ -4,7 +4,7 @@
 :root{--t:#039A9A;--py:#2271FF;--hz:#B02418;--g:#5C5C5C}
 *{box-sizing:border-box}body{margin:0;font-family:"Nunito","Helvetica Neue",Arial,sans-serif;color:#222;background:#F6F8F8}
 header{background:var(--t);color:#fff;padding:14px 16px;text-align:center}h1{margin:0;font-size:1.3rem}header p{margin:4px 0 0}
-main{max-width:1000px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+main{max-width:1000px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}.uhrfeld{position:sticky;top:12px}
 #uhr{width:100%;max-width:min(520px,72vh);display:block;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .zeiger{cursor:grab}.zeiger:active{cursor:grabbing}.zeiger:focus{outline:none}.zeiger:focus .strich{stroke-dasharray:none;filter:drop-shadow(0 0 3px #F5B83D)}
 .karte{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.1);margin-bottom:14px}
@@ -13,18 +13,18 @@ main{max-width:1000px;margin:0 auto;padding:16px;display:grid;grid-template-colu
 .reihe{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;border:1.5px solid var(--t);background:#fff;color:#067474;border-radius:22px;padding:9px 16px;cursor:pointer;min-height:44px}
 button.an,button.haupt{background:#067F7F;color:#fff}button:focus-visible{outline:3px solid #F5B83D;outline-offset:2px}
 #loesung{margin:0;padding:0;list-style:none;font-size:1.2rem;line-height:1.45}#loesung li{padding:7px 0;border-bottom:1px solid #E3EAEA}#loesung li:last-child{border:0}
-.weg{visibility:hidden}.klein{color:var(--g);font-size:.95rem;margin:0 0 8px}
-@media(max-width:760px){main{grid-template-columns:1fr}#uhr{max-width:min(380px,88vw)}}
+.weg{display:none!important}.pm{display:flex;justify-content:center;gap:10px;margin-top:12px}.pm button{min-width:112px}.klein{color:var(--g);font-size:.95rem;margin:0 0 8px}
+@media(max-width:760px){main{grid-template-columns:1fr}.uhrfeld{position:static}#uhr{max-width:min(380px,88vw)}}
 </style></head><body>
 <header><h1>Die Uhr zum Verstellen</h1><p>Kursverlauf 004 · Lernschritt 1</p></header>
-<main><div><svg id="uhr" viewBox="0 0 400 400" role="group" aria-label="Uhr mit zwei verschiebbaren Zeigern"></svg></div>
+<main><div class="uhrfeld"><svg id="uhr" viewBox="0 0 400 400" role="group" aria-label="Uhr mit zwei verschiebbaren Zeigern"></svg><div class="pm"><button id="minus" aria-label="Uhr zurückstellen">− <span class="sw">5</span> min</button><button id="plus" aria-label="Uhr vorstellen">+ <span class="sw">5</span> min</button></div></div>
 <div>
 <div class="karte"><p class="klein">Eine Person stellt die Zeiger, die anderen nennen die Uhrzeit.</p>
 <div class="frage"><span class="py">Qǐngwèn, xiànzài jǐ diǎn?</span><br><span class="hz">请问，现在几点？</span></div></div>
 <div class="karte"><div class="reihe" id="tz" role="group" aria-label="Tageshälfte"><button data-h="0" class="an">0 bis 12 Uhr</button><button data-h="12">12 bis 24 Uhr</button></div>
-<div class="reihe" style="margin-top:10px" id="raster" role="group" aria-label="Schritte"><button data-r="5" class="an">5-Minuten-Schritte</button><button data-r="1">jede Minute</button></div></div>
+<p class="klein" style="margin:12px 0 6px">Der Minutenzeiger springt in Schritten von:</p><div class="reihe" id="raster" role="group" aria-label="Schritte"><button data-r="1">1 Minute</button><button data-r="2">2 Minuten</button><button data-r="5" class="an">5 Minuten</button><button data-r="15">15 Minuten</button></div></div>
 <div class="karte"><div class="reihe" style="margin-bottom:12px"><button id="zufall" class="haupt">Neue Uhrzeit</button><button id="zeigdig" aria-pressed="false">Digitaluhr zeigen</button><button id="zeig" aria-pressed="false">Lösung zeigen</button></div>
-<div id="dig" class="weg"></div><ul id="loesung" class="weg" aria-live="polite"></ul></div>
+<div id="erg"><div id="dig" class="weg"></div><ul id="loesung" class="weg" aria-live="polite"></ul></div></div>
 </div></main>
 <script>
 const PZ=['líng','yī','èr','sān','sì','wǔ','liù','qī','bā','jiǔ','shí'],HZ='零一二三四五六七八九十';
@@ -41,8 +41,8 @@ let t=7*60,schritt=5;const $=i=>document.getElementById(i),S=$('uhr'),pt=(w,r)=>
 let o='<circle cx="200" cy="200" r="190" fill="#fff" stroke="#039A9A" stroke-width="14"/>';
 for(let i=0;i<60;i++){const[a,b]=pt(i*6,178),[c,d]=pt(i*6,i%5?170:160);o+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#2B2B2B" stroke-width="${i%5?2:5}"/>`}
 for(let i=1;i<=12;i++){const[x,y]=pt(i*30,134);o+=`<text x="${x}" y="${y+12}" text-anchor="middle" font-weight="700" font-size="34" fill="#2B2B2B">${i}</text>`}
-o+='<g id="zh" class="zeiger" tabindex="0" role="slider" aria-label="Stundenzeiger" aria-valuemin="0" aria-valuemax="23"><line x1="200" y1="200" x2="200" y2="105" stroke="transparent" stroke-width="46"/><line class="strich" x1="200" y1="216" x2="200" y2="110" stroke="#2B2B2B" stroke-width="16" stroke-linecap="round"/><circle cx="200" cy="112" r="13" fill="#2B2B2B"/></g>'
-+'<g id="zm" class="zeiger" tabindex="0" role="slider" aria-label="Minutenzeiger" aria-valuemin="0" aria-valuemax="59"><line x1="200" y1="150" x2="200" y2="40" stroke="transparent" stroke-width="46"/><line class="strich" x1="200" y1="222" x2="200" y2="56" stroke="#039A9A" stroke-width="10" stroke-linecap="round"/><circle cx="200" cy="58" r="13" fill="#039A9A"/></g><circle cx="200" cy="200" r="13" fill="#2B2B2B" pointer-events="none"/>';
+o+='<g id="zh" class="zeiger" tabindex="0" role="slider" aria-label="Stundenzeiger" aria-valuemin="0" aria-valuemax="23"><line x1="200" y1="200" x2="200" y2="105" stroke="transparent" stroke-width="46"/><path class="strich" d="M193 222V132H179L200 92L221 132H207V222Z" fill="#2B2B2B" stroke="#2B2B2B" stroke-width="3" stroke-linejoin="round"/></g>'
++'<g id="zm" class="zeiger" tabindex="0" role="slider" aria-label="Minutenzeiger" aria-valuemin="0" aria-valuemax="59"><line x1="200" y1="150" x2="200" y2="40" stroke="transparent" stroke-width="46"/><path class="strich" d="M195.500 228V64H183L200 25L217 64H204.500V228Z" fill="#039A9A" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></g><circle cx="200" cy="200" r="13" fill="#2B2B2B" pointer-events="none"/>';
 S.innerHTML=o;const ZHG=$('zh'),ZMG=$('zm');
 function male(){t=((t%1440)+1440)%1440;const h=Math.floor(t/60),m=t%60;ZHG.setAttribute('transform',`rotate(${(t%720)/2} 200 200)`);ZMG.setAttribute('transform',`rotate(${m*6} 200 200)`);
  const d=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');$('dig').textContent=d;ZHG.setAttribute('aria-valuenow',h);ZMG.setAttribute('aria-valuenow',m);ZHG.setAttribute('aria-valuetext',h+' Uhr');ZMG.setAttribute('aria-valuetext',m+' Minuten');
@@ -60,6 +60,7 @@ const L=umschalt('zeig','loesung','Lösung zeigen','Lösung verbergen'),Dg=umsch
 $('zeig').onclick=()=>L();$('zeigdig').onclick=()=>Dg();
 $('zufall').onclick=()=>{let n;do n=Math.floor(Math.random()*1440/schritt)*schritt;while(n===t);t=n;verstecke();male()};
 document.querySelectorAll('#tz button').forEach(b=>b.onclick=()=>{t=t%720+60*b.dataset.h;male()});
-document.querySelectorAll('#raster button').forEach(b=>b.onclick=()=>{schritt=+b.dataset.r;document.querySelectorAll('#raster button').forEach(x=>x.classList.toggle('an',x===b));t=Math.round(t/schritt)*schritt;male()});
+document.querySelectorAll('#raster button').forEach(b=>b.onclick=()=>{schritt=+b.dataset.r;document.querySelectorAll('#raster button').forEach(x=>x.classList.toggle('an',x===b));t-=t%60%schritt;document.querySelectorAll('.sw').forEach(s=>s.textContent=schritt);male()});
+$('plus').onclick=()=>{t+=schritt;verstecke();male()};$('minus').onclick=()=>{t-=schritt;verstecke();male()};
 male();
 </script></body></html>
