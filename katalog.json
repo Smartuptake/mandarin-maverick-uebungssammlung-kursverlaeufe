@@ -58,8 +58,8 @@
             },
             {
               "id": "06-lektionstext-comic",
-              "titel": "Bens erster Schultag · Lektionstext, Comic, Zeichen",
-              "beschreibung": "Lies und höre Bens ersten Schultag, den Comic und die Vorstellungsrunde – und schreib deinen eigenen Steckbrief.",
+              "titel": "Bens erster Schultag · Lektionstext, Fotostory, Zeichen",
+              "beschreibung": "Lies und höre Bens ersten Schultag, die Fotostory und die Vorstellungsrunde – und schreib deinen eigenen Steckbrief.",
               "anzahl": 7,
               "dauer": "ca. 30–45 Minuten",
               "scorm": "scorm/MM_KV-001_lektionstext_SCORM_v01.zip"
@@ -114,7 +114,7 @@
             },
             {
               "id": "06-texte",
-              "titel": "Lektionstexte, Hörtexte und Comic",
+              "titel": "Lektionstexte, Hörtexte und Fotostory",
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 4,
               "dauer": "ca. 30–45 Minuten",
@@ -178,7 +178,7 @@
             },
             {
               "id": "07-texte",
-              "titel": "Lektionstexte, Hörtexte und Comic",
+              "titel": "Lektionstexte, Hörtexte und Fotostory",
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 5,
               "dauer": "ca. 30–45 Minuten",
@@ -234,7 +234,7 @@
             },
             {
               "id": "06-texte",
-              "titel": "Lektionstexte, Hörtexte und Comic",
+              "titel": "Lektionstexte, Hörtexte und Fotostory",
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 5,
               "dauer": "ca. 30–45 Minuten",
@@ -298,7 +298,7 @@
             },
             {
               "id": "07-texte",
-              "titel": "Lektionstexte, Hörtexte und Comic",
+              "titel": "Lektionstexte, Hörtexte und Fotostory",
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 5,
               "dauer": "ca. 30–45 Minuten",
@@ -385,7 +385,7 @@
             },
             {
               "id": "08-texte",
-              "titel": "Lektionstexte, Hörtexte und Comic",
+              "titel": "Lektionstexte, Hörtexte und Fotostory",
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 4,
               "dauer": "ca. 30–45 Minuten",
@@ -465,7 +465,7 @@
             },
             {
               "id": "06-texte",
-              "titel": "Lektionstexte, Hörtexte und Comic",
+              "titel": "Lektionstexte, Hörtexte und Fotostory",
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 5,
               "dauer": "ca. 30–45 Minuten",

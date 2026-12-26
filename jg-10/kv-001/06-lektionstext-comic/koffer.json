@@ -1,7 +1,7 @@
 {
  "id": "jg-10/kv-001/06-lektionstext-comic",
  "version": "v01",
- "titel": "Bens erster Schultag · Lektionstext, Comic, Zeichen",
+ "titel": "Bens erster Schultag · Lektionstext, Fotostory, Zeichen",
  "kurz": "lektionstext",
  "jahrgang": "10",
  "kopfzeile": "Kursverlauf-001",
@@ -15,8 +15,8 @@
   "hz": "老师好！",
   "de": "Guten Tag, Frau Lǐ!"
  },
- "beschreibung": "Lies und höre Bens ersten Schultag, den Comic und die Vorstellungsrunde – und schreib deinen eigenen Steckbrief.",
- "kurzbeschreibung": "Lies und höre Bens ersten Schultag, den Comic und die Vorstellungsrunde – und schreib deinen eigenen Steckbrief.",
+ "beschreibung": "Lies und höre Bens ersten Schultag, die Fotostory und die Vorstellungsrunde – und schreib deinen eigenen Steckbrief.",
+ "kurzbeschreibung": "Lies und höre Bens ersten Schultag, die Fotostory und die Vorstellungsrunde – und schreib deinen eigenen Steckbrief.",
  "lernziele": [
   "Ich kann einen Vorstellungsdialog lesen und verstehen.",
   "Ich kann eine Vorstellungsrunde hören und die wichtigsten Angaben notieren.",
@@ -311,13 +311,13 @@
   },
   {
    "id": "comic",
-   "etappe": "Etappe B · Comic",
+   "etappe": "Etappe B · Fotostory",
    "typ": "lesetext",
-   "titel": "Comic: Nǐ oder nín?",
+   "titel": "Fotostory: Nǐ oder nín?",
    "icon": "lesen",
    "anweisung": {
     "py": "Kàn mànhuà.",
-    "de": "Lies den Comic. Blende danach Pinyin und Hanzi aus und erzähle die Geschichte selbst nach."
+    "de": "Lies die Fotostory. Blende danach Pinyin und Hanzi aus und erzähle die Geschichte selbst nach."
    },
    "zeilen": [
     {

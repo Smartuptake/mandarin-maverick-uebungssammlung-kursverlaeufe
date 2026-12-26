@@ -1,7 +1,7 @@
 {
  "id": "jg-10/kv-003/07-texte",
  "version": "v01",
- "titel": "Lektionstexte, Hörtexte und Comic",
+ "titel": "Lektionstexte, Hörtexte und Fotostory",
  "kurz": "texte",
  "jahrgang": "10",
  "kopfzeile": "Kursverlauf-003",
@@ -276,7 +276,7 @@
    "id": "comic-ben-vergleicht-zu-laut",
    "etappe": "Etappe C · Lesen und Hören",
    "typ": "lesetext",
-   "titel": "Comic: Ben vergleicht (zu laut)",
+   "titel": "Fotostory: Ben vergleicht (zu laut)",
    "icon": "lesen",
    "anweisung": {
     "py": "Tīng hé dú.",
