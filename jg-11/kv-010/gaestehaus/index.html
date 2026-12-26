@@ -115,7 +115,7 @@ button { font: inherit; border: 0; cursor: pointer; }
   <div id="logoStart" style="width:90px;height:90px;margin:0 auto"></div>
   <h1>Fángjiān wǒ lái dìng!</h1>
   <p>Du bist <b>Ben</b>. Du rufst im Gästehaus an der Großen Mauer an und fragst alles, was deine Freunde wissen wollen.</p>
-  <ul><li>Kopfhörer auf, ruhigen Platz suchen</li><li>Seite „Redemittel“ im Kursheft bereitlegen</li><li>Mikrofon erlauben: Das Gespräch wird nur auf deinem Gerät aufgenommen</li></ul>
+  <ul><li>Kopfhörer auf, ruhigen Platz suchen</li><li>Seiten „Redemittel“ und „Bens Daten“ im Kursheft bereitlegen</li><li>Nimm nur Bens erfundene Daten, nie deine eigenen</li><li>Mikrofon erlauben: Das Gespräch wird nur auf deinem Gerät aufgenommen</li></ul>
   <div class="wahl">
    <button class="weg" data-stufe="basis"><b>Basis</b><span>Hilfen als Satzanfänge in Pinyin</span></button>
    <button class="weg profi" data-stufe="profi"><b>Profi</b><span>nur deutsche Stichwörter</span></button>
@@ -169,13 +169,13 @@ button { font: inherit; border: 0; cursor: pointer; }
   <div class="karte"><h3>2 · Speichern</h3><button class="knopf" id="speichern" style="width:100%">Aufnahme speichern</button>
    <div class="hinweis" style="margin-top:6px">Die Datei landet in „Dateien“ (iPad) bzw. „Downloads“.</div></div>
   <div class="karte"><h3>3 · Abgeben</h3><div class="hinweis">Gib deine Aufnahme so ab, wie ihr es im Kurs vereinbart habt.</div></div>
-  <div class="karte"><h3>4 · Kurz nachdenken</h3><ol><li>Was kosten die Zimmer, und was ist im Preis dabei?</li><li>Bis wann sollst du noch einmal anrufen?</li><li>Was sagst du beim nächsten Mal anders?</li></ol></div>
+  <div class="karte"><h3>4 · Kurz nachdenken</h3><ol><li>Was kosten die Zimmer, und was ist im Preis dabei?</li><li>Wie kommst du von der Haltestelle zum Gästehaus?</li><li>Bis wann sollst du noch einmal anrufen?</li><li>Was sagst du beim nächsten Mal anders?</li></ol></div>
   <details class="karte"><summary style="font-weight:700;color:var(--teal);cursor:pointer">So kann das Gespräch klingen</summary><div id="muster" style="line-height:1.5;margin-top:8px"></div></details>
   <button class="knopf grau" id="nochmalAlles">Noch einmal anrufen</button>
  </div>
 </div>
 
-<script src="clips.js?v=1"></script>
+<script src="clips.js?v=2"></script>
 <script>
 const LOGO = '<img src="logo.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:18px">';
 
@@ -222,13 +222,13 @@ async function bereit(s) {
   schritt(); n--;
   // Ton und Video vollständig vorladen (langsames Netz: lieber einmal warten als ruckeln)
   await Promise.all(CLIPS.map(async c => {
-    try { const r = await fetch(`audio/${c.nr}.mp3?v=1`); puffer[c.nr] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('Ton', c.nr, e); }
+    try { const r = await fetch(`audio/${c.nr}.mp3?v=2`); puffer[c.nr] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('Ton', c.nr, e); }
     schritt();
-    try { const r = await fetch(`video/${c.nr}.mp4?v=1`); videoBauen(c, URL.createObjectURL(await r.blob())); } catch (e) { console.warn('Video', c.nr, e); }
+    try { const r = await fetch(`video/${c.nr}.mp4?v=2`); videoBauen(c, URL.createObjectURL(await r.blob())); } catch (e) { console.warn('Video', c.nr, e); }
     schritt();
   }));
   CLIPS.forEach(c => [85, 70].forEach(async t => {
-    try { const r = await fetch(`audio/${c.nr}-t${t}.mp3?v=1`); puffer[`${c.nr}-t${t}`] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) {}
+    try { const r = await fetch(`audio/${c.nr}-t${t}.mp3?v=2`); puffer[`${c.nr}-t${t}`] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) {}
   }));
   // Standbild vor dem ersten Abspielen
   videoZeigen(CLIPS[0].nr, false); const b0 = CLIPS.find(c => c.wer === 'becker'); if (b0) videoZeigen(b0.nr, false);
