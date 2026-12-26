@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wetter und Kleidung · Tiānqì hé yīfu</title>
+<style>
+@font-face{font-family:"Nunito MM";src:url(schrift/NunitoMM-Regular.woff);font-weight:400}@font-face{font-family:"Nunito MM";src:url(schrift/NunitoMM-Bold.woff);font-weight:700}@font-face{font-family:"Fredoka MM";src:url(schrift/FredokaMM-SemiBold.woff);font-weight:600}
+:root{color-scheme:light;--teal:#039A9A;--dunkel:#036F70;--blau:#2271FF;--rot:#B02418;--linie:#D5E6E6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#F4F9F9;color:#1d2b2b;font:400 16px/1.45 "Nunito MM",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--linie);background:#fff;border-radius:12px;padding:8px 12px;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid #7FB0FF;outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--teal);background:#E2F4F4;font-weight:700}
+header{max-width:1120px;margin:0 auto;padding:16px 16px 10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+h1{font:600 26px/1.15 "Fredoka MM",sans-serif;color:var(--dunkel);margin:0;flex:1 1 260px}h1 .py{font-size:18px;display:block}
+.py{color:var(--blau)}.hz{color:var(--rot);font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:1.12em}
+.um{display:flex;background:#E3EEEE;border-radius:14px;padding:4px;gap:4px}.um button{border:0;background:none;min-height:40px}.um button[aria-pressed=true]{background:#fff;color:var(--dunkel)}
+main{max-width:1120px;margin:0 auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.buehne{border-radius:20px;overflow:hidden;position:sticky;top:12px;background:#BFE1F2}.buehne svg{display:block;width:100%;height:auto;max-height:82vh}
+.schild{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.93);border-radius:14px;padding:8px 14px;line-height:1.3}.schild b{font:600 19px "Fredoka MM",sans-serif}
+.karte{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px}
+h2{font:600 18px/1.2 "Fredoka MM",sans-serif;color:var(--dunkel);margin:0 0 10px}
+.wahl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.wahl button{line-height:1.2;text-align:left}.wahl button small{display:block;color:#5b6b6b;font-weight:400;font-size:13px}
+.lab{font-weight:700;font-size:14px;margin:0 0 6px}
+.reg{display:grid;grid-template-columns:86px 1fr 62px;gap:10px;align-items:center;margin:4px 0;font-size:15px}.reg input{width:100%;accent-color:var(--teal);height:32px}.reg output{text-align:right;font-weight:700}
+.farben{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px}.farben button{padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;line-height:1.15}.farben i{width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.satz{padding:9px 0;border-top:1px solid var(--linie)}.satz:first-child{border:0}.satz .py{font-size:18px;font-weight:700}.satz .de{color:#4c5b5b;font-size:15px}
+.akt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.haupt{background:var(--teal)!important;color:#fff;border-color:var(--teal);font-weight:700}
+.mel{border-radius:14px;padding:12px 14px;margin-top:10px;background:#FFF6DC}.mel.gut{background:#E1F5E6}.mel p{margin:0 0 4px}.mel p:last-child{margin:0}
+ol,ul{margin:0;padding-left:22px}li{margin:5px 0}.klein{font-size:13px;color:#5b6b6b}.klein a{color:var(--dunkel)}
+[hidden]{display:none!important}
+.f{transform-box:fill-box}.tropf{animation:fall .75s linear infinite}.flocke{animation:schnee 6s linear infinite}.zug{animation:zug 2.4s linear infinite}.wolke{animation:treib 16s ease-in-out infinite alternate}
+@keyframes fall{from{transform:translate(20px,-90px)}to{transform:translate(-14px,70px)}}@keyframes schnee{from{transform:translate(0,-80px)}50%{transform:translate(16px,20px)}to{transform:translate(-6px,120px)}}
+@keyframes zug{from{transform:translateX(-160px);opacity:0}30%{opacity:.9}to{transform:translateX(220px);opacity:0}}@keyframes treib{to{transform:translateX(34px)}}
+@media(prefers-reduced-motion:reduce){.tropf,.flocke,.zug,.wolke{animation:none}}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}.buehne{top:0;z-index:5;border-radius:0 0 18px 18px;margin:0 -16px}.buehne svg{max-height:38vh}.schild{padding:5px 10px;font-size:14px}.schild b{font-size:16px}.farben{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<header><h1><span class="py">Tiānqì hé yīfu</span>Wetter und Kleidung</h1>
+<div class="um" role="group" aria-label="Bereich"><button data-t="wetter">Wetter</button><button data-t="anziehen">Anziehen</button></div>
+<div class="um" role="group" aria-label="Weg"><button data-w="basis">Basis</button><button data-w="profi">Profi</button></div></header>
+<main><div class="buehne"><div id="bild"></div><div class="schild" id="schild"></div></div>
+<div>
+<section id="wetter">
+ <div class="karte"><h2>Wetter einstellen</h2>
+  <div class="wahl" id="orte"></div><div class="wahl" id="zeiten"></div><div class="wahl" id="arten"></div>
+  <div class="reg"><label for="hoch">Höchstens</label><input type="range" id="hoch" min="-15" max="40"><output id="hochA"></output></div>
+  <div class="reg"><label for="tief">Mindestens</label><input type="range" id="tief" min="-20" max="32"><output id="tiefA"></output></div>
+  <div class="akt"><button id="zufall" class="haupt">Zufälliges Wetter</button><button id="echt">Echtes Wetter heute</button></div>
+  <p class="klein" id="echtInfo" style="margin:8px 0 0"></p></div>
+ <div class="karte"><h2>Sprich: Wie ist das Wetter?</h2><div id="fragen"></div>
+  <div class="akt"><button id="wLoes">Lösung zeigen</button><button class="hoer" id="wHoer">Anhören</button><button id="zuAnz">Passend anziehen</button></div><div id="wSaetze" hidden style="margin-top:10px"></div></div>
+</section>
+<section id="anziehen" hidden>
+ <div class="karte"><div class="akt" style="margin:0"><div class="um" role="group" aria-label="Spiel"><button data-m="frei">Frei anziehen</button><button data-m="ansage">Nach Ansage</button></div><div class="um" role="group" aria-label="Figur"><button data-f="ben">Ben</button><button data-f="anan">Ānān</button></div></div>
+  <div id="auftrag" style="margin-top:12px"></div></div>
+ <div class="karte"><h2>Kleidung</h2><div class="wahl" id="teile" style="margin:0"></div></div>
+ <div class="karte"><h2 id="farbT">Farbe</h2><div class="farben" id="farben"></div><div class="wahl" id="ton" style="margin:0"></div></div>
+ <div class="karte"><h2>Prüfen und sprechen</h2><div class="akt" style="margin:0"><button id="pruef" class="haupt">Passt das?</button><button id="aLoes">Sätze zeigen</button><button class="hoer" id="aHoer">Anhören</button><button id="aus">Alles ausziehen</button></div><div id="mel"></div><div id="aSaetze" hidden style="margin-top:10px"></div></div>
+</section></div></main>
+<script>
+const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ORT={bj:['Běijīng','北京','Peking'],sh:['Shànghǎi','上海','Shanghai']};
+const ZEIT={f:['chūntiān','春天','Frühling'],s:['xiàtiān','夏天','Sommer'],h:['qiūtiān','秋天','Herbst'],w:['dōngtiān','冬天','Winter']};
+const ART={qing:['qíngtiān','晴天','sonnig','shì qíngtiān','是晴天','ist es sonnig'],duoyun:['duōyún','多云','bewölkt','duōyún','多云','ist es bewölkt'],yin:['yīntiān','阴天','grau, bedeckt','shì yīntiān','是阴天','ist es grau und bedeckt'],yu:['xià yǔ','下雨','Regen','xià yǔ','下雨','regnet es'],xue:['xià xuě','下雪','Schnee','xià xuě','下雪','schneit es'],feng:['guā fēng','刮风','Wind','guā fēng','刮风','ist es windig'],wu:['wù','雾','Nebel','yǒu wù','有雾','ist es neblig']};
+const TYP={bj:{f:[20,9],s:[31,22],h:[18,8],w:[2,-8]},sh:{f:[19,11],s:[32,26],h:[23,16],w:[8,2]}};
+const T={txu:['T xù','T恤','T-Shirt','jiàn','件','oben',1],chenshan:['chènshān','衬衫','Hemd','jiàn','件','oben',2],maoyi:['máoyī','毛衣','Pullover','jiàn','件','oben',4],waitao:['wàitào','外套','Jacke','jiàn','件','jacke',4],yurongfu:['yǔróngfú','羽绒服','Daunenjacke','jiàn','件','jacke',8],kuzi:['kùzi','裤子','Hose','tiáo','条','unten',2],niuzaiku:['niúzǎikù','牛仔裤','Jeans','tiáo','条','unten',2],qunzi:['qúnzi','裙子','Rock','tiáo','条','unten',0],wazi:['wàzi','袜子','Socken','shuāng','双','socken',.5],xiezi:['xiézi','鞋子','Schuhe','shuāng','双','fuss',.5],yundongxie:['yùndòngxié','运动鞋','Turnschuhe','shuāng','双','fuss',.5],maozi:['màozi','帽子','Mütze','dǐng','顶','kopf',1],weijin:['wéijīn','围巾','Schal','tiáo','条','hals',1],shoutao:['shǒutào','手套','Handschuhe','shuāng','双','hand',1],yusan:['yǔsǎn','雨伞','Regenschirm','','','schirm',0]};
+const GEN={txu:['ein','es'],chenshan:['ein','es'],maoyi:['einen','en'],waitao:['eine','e'],yurongfu:['eine','e'],kuzi:['eine','e'],niuzaiku:['eine','e'],qunzi:['einen','en'],wazi:['','e'],xiezi:['','e'],yundongxie:['','e'],maozi:['eine','e'],weijin:['einen','en'],shoutao:['','e'],yusan:['einen','en']};
+const F={hong:['hóngsè','红色','rot','#D2322D'],huang:['huángsè','黄色','gelb','#F2C230'],lan:['lánsè','蓝色','blau','#2F6FD6'],lv:['lǜsè','绿色','grün','#3B9A4E'],hei:['hēisè','黑色','schwarz','#2A2A2E'],bai:['báisè','白色','weiß','#FBFBFB'],hui:['huīsè','灰色','grau','#9B9EA3'],zi:['zǐsè','紫色','lila','#8147B5'],fen:['fěnsè','粉色','rosa','#F29BB7'],cheng:['chéngsè','橙色','orange','#F08A24'],zong:['zōngsè','棕色','braun','#7D4E2D']};
+const S={t:location.hash==='#anziehen'?'anziehen':'wetter',w:'basis',ort:'bj',zeit:'w',art:'xue',hi:-1,lo:-8,m:'frei',f:'ben',an:{},akt:null,soll:null,sollZeigen:false};
+const ZI='líng yī èr sān sì wǔ liù qī bā jiǔ shí'.split(' '),HZ='零一二三四五六七八九十'.split('');
+const zahl=(n,z)=>{if(n===2)return z===HZ?'两':'liǎng';if(n<=10)return z[n];const a=Math.floor(n/10),b=n%10;return (a>1?z[a]:'')+z[10]+(b?z[b]:'')};
+const grad=n=>({py:(n<0?'língxià ':'')+zahl(Math.abs(n),ZI)+' dù',hz:(n<0?'零下':'')+zahl(Math.abs(n),HZ)+'度',de:(n<0?'minus ':'')+Math.abs(n)+' Grad'});
+const mix=(c,z,p)=>{const h=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)),a=h(c),b=h(z);return '#'+a.map((v,i)=>Math.round(v*(1-p)+b[i]*p).toString(16).padStart(2,'0')).join('')};
+const farbe=o=>o.ton==='shen'?mix(F[o.c][3],'#000000',.38):o.ton==='qian'?mix(F[o.c][3],'#ffffff',.5):F[o.c][3];
+const kannTon=c=>!['hei','bai'].includes(c);
+const gef=()=>{const m=(S.hi*2+S.lo)/3;return m<=9?['lěng','冷','kalt']:m<=17?['liángkuai','凉快','angenehm kühl']:m<=25?['nuǎnhuo','暖和','angenehm warm']:['rè','热','heiß']};
+function wetterSaetze(){const o=ORT[S.ort],a=ART[S.art],h=grad(S.hi),l=grad(S.lo),g=gef();const r=[
+ {py:`Jīntiān ${o[0]} ${a[3]}.`,hz:`今天${o[1]}${a[4]}。`,de:`Heute ${a[5].replace(/^(\S+)/,'$1')} in ${o[2]}.`.replace(/^Heute (.+?) in (\S+)\.$/,(m,x,y)=>{const p=x.split(' ');return `Heute ${p[0]} ${p[1]} in ${y}${p.length>2?' '+p.slice(2).join(' '):''}.`})},
+ {py:`Zuì gāo qìwēn ${h.py}, zuì dī qìwēn ${l.py}.`,hz:`最高气温${h.hz}，最低气温${l.hz}。`,de:`Die Höchsttemperatur ist ${h.de}, die Tiefsttemperatur ${l.de}.`},
+ {py:`Jīntiān hěn ${g[0]}.`,hz:`今天很${g[1]}。`,de:`Heute ist es ${g[2]}.`}];
+ if(S.art==='yu')r.push({py:'Nǐ yào dài yǔsǎn!',hz:'你要带雨伞！',de:'Du musst einen Regenschirm mitnehmen!'});
+ else if(g[0]==='lěng')r.push({py:'Nǐ yào chuān yǔróngfú!',hz:'你要穿羽绒服！',de:'Du musst eine Daunenjacke anziehen!'});return r}
+const WER=()=>S.f==='ben'?['Ben','Ben','Ben']:['Ānān','安安','Ānān'];
+function teilSatz(k,o){const t=T[k],w=WER();if(k==='yusan')return{py:`${w[0]} dài zhe yǔsǎn.`,hz:`${w[1]}带着雨伞。`,de:`${w[2]} hat einen Regenschirm dabei.`};
+ const d=['kopf','hals','hand'].includes(t[5]),tp=o.ton==='shen'?'shēn ':o.ton==='qian'?'qiǎn ':'',th=o.ton==='shen'?'深':o.ton==='qian'?'浅':'',td=o.ton==='shen'?'dunkel':o.ton==='qian'?'hell':'';
+ const g=GEN[k],fa=F[o.c][2],ad=['lila','rosa'].includes(fa)?`${td}${fa}farben${g[1]}`:`${td}${fa==='orange'?'orangefarben':fa}${g[1]}`;
+ return{py:`${w[0]} ${d?'dài':'chuān'} zhe yī ${t[3]} ${tp}${F[o.c][0]} de ${t[0]}.`,hz:`${w[1]}${d?'戴':'穿'}着一${t[4]}${th}${F[o.c][1]}的${t[1]}。`,de:`${w[2]} trägt ${g[0]?g[0]+' ':''}${ad} ${t[2]}.`}}
+const zeile=s=>`<div class="satz"><div class="py">${esc(s.py)}</div><div class="hz">${s.hz}</div><div class="de">${esc(s.de)}</div></div>`;
+// ---------- Bild ----------
+function szene(){const w=S.art,z=S.zeit,H={qing:['#6FBDEB','#D9F0FA'],duoyun:['#8EC3E0','#E0EEF4'],yin:['#97A5AE','#D3DADD'],yu:['#6F838F','#B4C3CA'],xue:['#A3B6C4','#E6EDF1'],feng:['#86B4CB','#DDE9EC'],wu:['#B9C2C5','#E1E5E6']}[w];
+ const schnee=w==='xue',boden=schnee?'#F7FAFC':{f:'#9CCB7A',s:'#7DB85E',h:'#C9A860',w:'#B8B29A'}[z],laub={f:'#F3B6C9',s:'#4E9A4B',h:'#D9812E',w:null}[z];
+ let s=`<defs><linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H[0]}"/><stop offset="1" stop-color="${H[1]}"/></linearGradient></defs><rect width="600" height="640" fill="url(#hi)"/>`;
+ if(w==='qing'||w==='duoyun'||w==='feng')s+=`<circle cx="500" cy="96" r="44" fill="#FFD34D"/>`+(w==='qing'?[...Array(12)].map((_,i)=>`<line x1="500" y1="36" x2="500" y2="18" stroke="#FFD34D" stroke-width="7" stroke-linecap="round" transform="rotate(${i*30} 500 96)"/>`).join(''):'');
+ const wo=(x,y,g,c)=>`<g class="wolke" transform="translate(${x} ${y})"><g transform="scale(${g})" fill="${c}"><circle cx="0" cy="0" r="30"/><circle cx="36" cy="-14" r="38"/><circle cx="76" cy="0" r="30"/><rect x="-28" y="-2" width="132" height="32" rx="16"/></g></g>`;
+ s+=S.ort==='bj'?`<g fill="#8FA9B0" opacity=".75"><path d="M0 440 L90 360 L170 420 L270 340 L380 425 L480 350 L600 430 V500 H0Z"/></g><g transform="translate(60 330)"><path d="M0 40 Q60 22 65 0 Q70 22 130 40Z" fill="#C7892E"/><rect x="18" y="40" width="94" height="16" fill="#2F6E8E"/><path d="M-10 78 Q55 62 65 54 Q75 62 140 78Z" fill="#C7892E"/><rect x="14" y="78" width="102" height="62" fill="#A8322B"/><rect x="54" y="98" width="22" height="42" fill="#5E1B17"/><rect x="0" y="138" width="130" height="14" fill="#E8E3D6"/></g>`
+  :`<g opacity=".9"><g fill="#8EA6B4"><rect x="30" y="300" width="46" height="190"/><rect x="180" y="330" width="54" height="160"/><rect x="430" y="290" width="50" height="200"/><rect x="520" y="340" width="56" height="150"/></g><g fill="#6F8B9C"><path d="M86 490 V270 L106 230 L126 270 V490Z"/><rect x="380" y="350" width="44" height="140"/></g><g fill="#B45A78"><rect x="150" y="190" width="6" height="300"/><circle cx="153" cy="370" r="24"/><circle cx="153" cy="288" r="14"/><path d="M128 490 L150 395 H156 L178 490Z"/></g></g>`;
+ s+=`<path d="M0 480 Q300 455 600 480 V640 H0Z" fill="${boden}"/><g transform="translate(520 480)"><path d="M-7 60 L-4 -40 L-34 -80 L-29 -84 L0 -52 L26 -92 L31 -88 L6 -36 L8 60Z" fill="#7A5638"/>${laub?`<g fill="${laub}"><circle cx="-30" cy="-88" r="34"/><circle cx="26" cy="-98" r="38"/><circle cx="0" cy="-126" r="36"/><circle cx="0" cy="-70" r="28"/></g>`:schnee?'<g stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M-33 -84 L-4 -46M28 -92 L5 -44"/></g>':''}</g>`;
+ if(['duoyun','yin','yu','xue'].includes(w)){const c=w==='duoyun'?'#fff':w==='xue'?'#EDF2F5':'#C3CCD1';s+=wo(90,150,1.15,c)+wo(330,120,1.35,c)+(w==='duoyun'?'':wo(480,190,1,c))}
+ return s}
+function vorne(){const w=S.art;let s='';const r=(a,b)=>a*b%1;
+ if(w==='yu')for(let i=0;i<46;i++)s+=`<line class="tropf" style="animation-delay:-${(i*.173%0.75).toFixed(2)}s" x1="${i*97%600}" y1="${i*61%600}" x2="${i*97%600-7}" y2="${i*61%600+26}" stroke="#DDF0FB" stroke-width="3" stroke-linecap="round" opacity=".85"/>`;
+ if(w==='xue')for(let i=0;i<44;i++)s+=`<circle class="flocke" style="animation-delay:-${(i*.77%6).toFixed(2)}s" cx="${i*89%600}" cy="${i*67%600}" r="${3+i%4}" fill="#fff"/>`;
+ if(w==='feng')for(let i=0;i<7;i++)s+=`<path class="zug" style="animation-delay:-${(i*.37).toFixed(2)}s" d="M${i*83%420} ${70+i*62} q40 -18 90 0 t90 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+ if(w==='wu')s+=[60,170,280,390,500].map((y,i)=>`<rect class="wolke" x="${-60+i*14}" y="${y}" width="700" height="66" rx="33" fill="#fff" opacity=".42"/>`).join('');return s}
+function figur(){const A=S.an,c=k=>farbe(A[k]),R=k=>A[k].c==='hei'?'#57575e':mix(farbe(A[k]),'#000000',.28),haut='#F3CDAE',hr=S.f==='ben'?'#8A5A33':'#2B2320';let s='';
+ const arm=(x1,y1,x2,y2,b,f,r)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${r}" stroke-width="${b+3}" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${f}" stroke-width="${b}" stroke-linecap="round"/>`;
+ const arme=(l,b,f,r)=>arm(103,163,103-23*l,163+112*l,b,f,r)+arm(197,163,197+23*l,163+112*l,b,f,r);
+ if(A.yusan)s+=`<path d="M226 -28 V300" stroke="#6b5b4b" stroke-width="6" stroke-linecap="round"/><path d="M126 44 Q132 -34 226 -36 Q320 -34 326 44 Q309 28 293 44 Q276 28 259 44 Q243 28 226 44 Q209 28 193 44 Q176 28 159 44 Q143 28 126 44Z" fill="${c('yusan')}" stroke="${R('yusan')}" stroke-width="2.5"/>`;
+ if(S.f==='anan')s+=`<path d="M100 84 Q96 20 150 20 Q204 20 200 84 L206 176 Q150 196 94 176Z" fill="${hr}"/>`;
+ s+=`<g fill="${haut}"><rect x="113" y="262" width="31" height="196" rx="14"/><rect x="156" y="262" width="31" height="196" rx="14"/><ellipse cx="124" cy="460" rx="22" ry="12"/><ellipse cx="176" cy="460" rx="22" ry="12"/></g>`;
+ if(A.wazi)s+=`<g fill="${c('wazi')}" stroke="${R('wazi')}" stroke-width="2"><path d="M111 398 H146 V452 Q146 473 122 473 Q100 473 102 458 Q111 452 111 440Z"/><path d="M189 398 H154 V452 Q154 473 178 473 Q200 473 198 458 Q189 452 189 440Z"/></g>`;
+ s+=arme(1,23,haut,haut)+`<rect x="136" y="118" width="28" height="36" fill="${haut}"/><path d="M112 150 Q150 164 188 150 L186 262 H114Z" fill="#EDEDE8"/><path d="M112 256 H188 L190 304 H155 L150 288 L145 304 H110Z" fill="#DADAD4"/>`;
+ if(A.qunzi)s+=`<path d="M114 252 H186 L214 368 Q150 386 86 368Z" fill="${c('qunzi')}" stroke="${R('qunzi')}" stroke-width="2.5"/><path d="M128 270 L116 372M150 270 V378M172 270 L184 372" stroke="${R('qunzi')}" stroke-width="2"/>`;
+ const hose=k=>`<path d="M109 252 H191 L193 446 H154 L150 312 L146 446 H107Z" fill="${c(k)}" stroke="${R(k)}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const hk=A.kuzi?'kuzi':A.niuzaiku?'niuzaiku':0;if(hk)s+=hose(hk)+(hk==='niuzaiku'?`<g stroke="#E3A94A" stroke-width="2" stroke-dasharray="5 4" fill="none"><path d="M113 262 H187M116 268 Q122 288 138 290M184 268 Q178 288 162 290M113 300 L112 440M187 300 L188 440"/></g>`:'');
+ for(const k of['xiezi','yundongxie'])if(A[k]){const h=(x,d)=>`<g transform="translate(${x} 0) scale(${d} 1)"><path d="M-15 440 H17 V474 H-34 Q-36 458 -15 455Z" fill="${c(k)}" stroke="${R(k)}" stroke-width="2.5" stroke-linejoin="round"/><rect x="-35" y="472" width="53" height="${k==='xiezi'?6:10}" rx="4" fill="${k==='xiezi'?'#3a2d25':'#fff'}" stroke="#888" stroke-width="1"/>${k==='yundongxie'?`<path d="M-20 458 l9 9M-11 455 l9 9M-2 453 l6 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`:''}</g>`;s+=h(127,1)+h(173,-1)}
+ const rumpf=(k,u,br=0)=>`<path d="M${122-br} 144 Q150 ${k==='txu'?164:154} ${178+br} 144 L${200+br} 158 L${194+br} ${u} H${106-br} L${100-br} 158Z" fill="${c(k)}" stroke="${R(k)}" stroke-width="2.5" stroke-linejoin="round"/>`;
+ if(A.txu)s+=arme(.36,34,c('txu'),R('txu'))+rumpf('txu',270);
+ if(A.chenshan)s+=arme(.94,31,c('chenshan'),R('chenshan'))+rumpf('chenshan',276)+`<path d="M150 158 V274" stroke="${R('chenshan')}" stroke-width="2"/><path d="M128 140 L150 160 L136 174 L120 148ZM172 140 L150 160 L164 174 L180 148Z" fill="${c('chenshan')}" stroke="${R('chenshan')}" stroke-width="2"/>${[186,210,234,258].map(y=>`<circle cx="156" cy="${y}" r="2.6" fill="${R('chenshan')}"/>`).join('')}`;
+ if(A.maoyi)s+=arme(.94,35,c('maoyi'),R('maoyi'))+rumpf('maoyi',274,2)+`<path d="M127 140 Q150 156 173 140 L176 150 Q150 168 124 150Z" fill="${c('maoyi')}" stroke="${R('maoyi')}" stroke-width="2"/><g stroke="${R('maoyi')}" stroke-width="2"><path d="M105 262 H195"/>${[...Array(9)].map((_,i)=>`<path d="M${110+i*10} 263 V273"/>`).join('')}</g><g fill="none" stroke="${R('maoyi')}" stroke-width="2">${[190,212,234].map(y=>`<path d="M108 ${y} l10.5 9 10.5 -9 10.5 9 10.5 -9 10.5 9 10.5 -9 10.5 9 10.5 -9"/>`).join('')}</g>`;
+ if(A.waitao)s+=arme(.96,39,c('waitao'),R('waitao'))+`<g fill="${c('waitao')}" stroke="${R('waitao')}" stroke-width="2.5" stroke-linejoin="round"><path d="M124 140 L96 156 L98 316 H140 L142 200Z"/><path d="M176 140 L204 156 L202 316 H160 L158 200Z"/><path d="M124 138 L142 200 L112 186ZM176 138 L158 200 L188 186Z"/><path d="M106 256 h24 v5 h-24ZM170 256 h24 v5 h-24Z" fill="${R('waitao')}"/></g>`;
+ if(A.yurongfu)s+=arme(.95,47,c('yurongfu'),R('yurongfu'))+[.3,.52,.74].map(l=>`<path d="M${103-23*l-22} ${163+112*l-4} l44 9M${197+23*l+22} ${163+112*l-4} l-44 9" stroke="${R('yurongfu')}" stroke-width="2.5"/>`).join('')+`<path d="M114 142 Q150 156 186 142 Q208 150 208 168 L206 292 Q206 304 194 304 H106 Q94 304 94 292 L92 168 Q92 150 114 142Z" fill="${c('yurongfu')}" stroke="${R('yurongfu')}" stroke-width="2.5"/><g fill="none" stroke="${R('yurongfu')}" stroke-width="2.5">${[182,212,242,272].map(y=>`<path d="M94 ${y} Q121 ${y+9} 150 ${y} Q179 ${y+9} 206 ${y}"/>`).join('')}</g><path d="M150 150 V303" stroke="${A.yurongfu.c==='hei'?'#aaa':'#fff'}" stroke-width="3.5"/><path d="M120 128 Q150 142 180 128 L186 150 Q150 166 114 150Z" fill="${c('yurongfu')}" stroke="${R('yurongfu')}" stroke-width="2.5"/>`;
+ s+=`<g fill="${haut}"><circle cx="79" cy="288" r="13"/><circle cx="221" cy="288" r="13"/></g>`;
+ if(A.shoutao)s+=[79,221].map((x,i)=>`<g fill="${c('shoutao')}" stroke="${R('shoutao')}" stroke-width="2.5"><path d="M${x-15} 276 H${x+15} V294 Q${x+15} 312 ${x} 312 Q${x-15} 312 ${x-15} 294Z"/><ellipse cx="${x+(i?-16:16)}" cy="291" rx="6" ry="10"/><rect x="${x-17}" y="268" width="34" height="11" rx="5"/></g>`).join('');
+ s+=`<g fill="${haut}"><circle cx="150" cy="84" r="46"/><circle cx="104" cy="88" r="9"/><circle cx="196" cy="88" r="9"/></g><path d="${S.f==='ben'?'M103 82 Q98 34 150 32 Q202 34 197 82 Q190 58 168 58 Q150 66 128 58 Q112 62 103 82Z':'M102 88 Q98 32 150 31 Q202 32 198 88 Q196 62 176 58 Q140 70 124 60 Q106 66 102 88Z'}" fill="${hr}"/><g fill="#33261f"><circle cx="133" cy="88" r="4.6"/><circle cx="167" cy="88" r="4.6"/></g><path d="M134 104 Q150 119 166 104" fill="none" stroke="#A4503F" stroke-width="4" stroke-linecap="round"/><g fill="#EE9E86" opacity=".55"><circle cx="121" cy="101" r="7"/><circle cx="179" cy="101" r="7"/></g>`;
+ if(A.weijin)s+=`<g fill="${c('weijin')}" stroke="${R('weijin')}" stroke-width="2.5" stroke-linejoin="round"><path d="M160 146 L186 146 L192 236 H164Z"/><path d="M112 126 Q150 146 188 126 Q198 142 186 156 Q150 172 114 156 Q102 142 112 126Z"/><path d="M165 222 H191M167 236 v9M174 236 v9M181 236 v9M188 236 v9" fill="none"/></g>`;
+ if(A.maozi)s+=`<g fill="${c('maozi')}" stroke="${R('maozi')}" stroke-width="2.5"><path d="M101 66 Q98 16 150 14 Q202 16 199 66Z"/><rect x="97" y="54" width="106" height="19" rx="9"/><circle cx="150" cy="10" r="12"/></g>`;
+ return s}
+function malen(){const an=S.t==='anziehen';$('bild').innerHTML=`<svg viewBox="0 0 600 640" role="img" aria-label="${ORT[S.ort][2]}, ${ZEIT[S.zeit][2]}, ${ART[S.art][2]}">${szene()}${an?`<g transform="translate(142 92) scale(1.06)">${figur()}</g>`:''}${vorne()}</svg>`;
+ const p=S.w==='profi'&&!an;$('schild').innerHTML=`<b>${ORT[S.ort][0]}</b><br>${p?ZEIT[S.zeit][2]:`<span class="py">${ZEIT[S.zeit][0]}</span>`} · ${S.hi}° / ${S.lo}°`}
+// ---------- Bedienung ----------
+const knopf=(k,a,an,attr)=>`<button ${attr}="${k}" aria-pressed="${an}">${S.w==='basis'?`<span class="py">${a[0]}</span><small>${a[2]}</small>`:a[2]}</button>`;
+function zeichne(){document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.t));document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.w));document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m));document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.f));
+ $('wetter').hidden=S.t!=='wetter';$('anziehen').hidden=S.t!=='anziehen';
+ $('orte').innerHTML=Object.keys(ORT).map(k=>`<button data-o="${k}" aria-pressed="${S.ort===k}">${ORT[k][0]}</button>`).join('');
+ $('zeiten').innerHTML=Object.keys(ZEIT).map(k=>knopf(k,ZEIT[k],S.zeit===k,'data-z')).join('');$('arten').innerHTML=Object.keys(ART).map(k=>knopf(k,ART[k],S.art===k,'data-a')).join('');
+ $('hoch').value=S.hi;$('tief').value=S.lo;$('hochA').textContent=S.hi+' °C';$('tiefA').textContent=S.lo+' °C';
+ $('fragen').innerHTML=S.w==='basis'?`<ol><li><span class="py">Jīntiān tiānqì zěnmeyàng?</span><br><span class="klein">Jīntiān ${ORT[S.ort][0]} …</span></li><li><span class="py">Qìwēn duōshao dù?</span><br><span class="klein">Zuì gāo qìwēn … dù, zuì dī qìwēn … dù.</span></li><li><span class="py">Lěng ma? Rè ma?</span><br><span class="klein">Jīntiān hěn …</span></li><li><span class="py">Nǐ yào chuān shénme?</span><br><span class="klein">Wǒ yào chuān …</span></li></ol>`
+  :'<ul><li>Ort und Wetter</li><li>Höchst- und Tiefsttemperatur</li><li>Wie fühlt es sich an?</li><li>Was ziehst du an? Was nimmst du mit?</li></ul>';
+ $('wSaetze').innerHTML=wetterSaetze().map(zeile).join('');
+ $('teile').innerHTML=Object.keys(T).map(k=>knopf(k,T[k],!!S.an[k],'data-k')).join('');
+ const a=S.akt&&S.an[S.akt];$('farbT').textContent=a?`Farbe: ${T[S.akt][2]}`:'Farbe: Wähle zuerst ein Kleidungsstück';
+ $('farben').innerHTML=Object.keys(F).map(k=>`<button data-c="${k}" aria-pressed="${!!a&&a.c===k}" ${a?'':'disabled'}><i style="background:${F[k][3]}"></i>${S.w==='basis'?`<span class="py">${F[k][0]}</span>`:F[k][2]}</button>`).join('');
+ $('ton').innerHTML=a&&kannTon(a.c)?[['','normal','normal'],['shen','shēn','dunkel'],['qian','qiǎn','hell']].map(x=>`<button data-h="${x[0]}" aria-pressed="${(a.ton||'')===x[0]}">${S.w==='basis'&&x[0]?`<span class="py">${x[1]}</span><small>${x[2]}</small>`:x[2]}</button>`).join(''):'';
+ $('aSaetze').innerHTML=Object.keys(T).filter(k=>S.an[k]).map(k=>zeile(teilSatz(k,S.an[k]))).join('')||'<p style="margin:0">Zieh der Figur zuerst etwas an.</p>';
+ const w=wetterSaetze()[0];
+ $('auftrag').innerHTML=S.m==='frei'?`<p style="margin:0 0 8px"><b>Zieh ${WER()[2]} passend zum Wetter an.</b> Sag zu jedem Kleidungsstück einen Satz mit Farbe.</p>${S.w==='basis'?`<p class="py" style="margin:0 0 8px">${w.py} ${grad(S.hi).py.replace(/^./,m=>m.toUpperCase())}.</p>`:''}<button id="neuW">Neues Wetter</button>`
+  :`<p style="margin:0 0 8px"><b>Hör oder lies die Ansage und zieh ${WER()[2]} genau so an.</b></p>${S.w==='basis'||S.sollZeigen||!stimme?S.soll.map(([k,o])=>`<div class="py" style="font-weight:700;font-size:18px">${teilSatz(k,o).py}</div>`).join(''):''}<div class="akt"><button id="sag" class="hoer">Ansage hören</button>${S.w==='profi'&&!S.sollZeigen&&stimme?'<button id="lies">Text zeigen</button>':''}<button id="neuA">Neue Ansage</button></div>`;
+ document.querySelectorAll('.hoer').forEach(b=>b.hidden=!stimme);$('pruef').textContent=S.m==='frei'?'Passt das zum Wetter?':'Stimmt das?';malen()}
+const zuf=a=>a[Math.floor(Math.random()*a.length)];
+function neuesWetter(){S.ort=zuf(['bj','sh']);S.zeit=zuf(['f','s','h','w']);const t=TYP[S.ort][S.zeit],d=Math.floor(Math.random()*7)-3;S.hi=t[0]+d;S.lo=t[1]+d;S.art=zuf(S.zeit==='w'?['qing','yin','duoyun','xue','feng','wu']:['qing','yin','duoyun','yu','feng','wu']);passend();$('echtInfo').textContent=''}
+function passend(){if(S.art==='xue'){S.zeit=S.zeit==='s'||S.zeit==='f'||S.zeit==='h'?'w':S.zeit;if(S.hi>2){S.hi=-1;S.lo=-7}}if(S.art==='yu'&&S.hi<3){S.hi=6;S.lo=2}if(S.lo>S.hi)S.lo=S.hi}
+function neueAnsage(){const v=S.soll&&JSON.stringify(S.soll);do{const m=(S.hi+S.lo)/2,k=m<8?[zuf(['yurongfu','waitao']),zuf(['maozi','weijin','shoutao']),zuf(['kuzi','niuzaiku'])]:m<19?[zuf(['maoyi','chenshan']),zuf(['kuzi','niuzaiku','qunzi']),zuf(['xiezi','yundongxie'])]:['txu',zuf(['kuzi','qunzi']),zuf(['yundongxie','wazi','maozi'])];S.soll=k.map(x=>{const c=zuf(Object.keys(F));return[x,{c,ton:S.w==='profi'&&kannTon(c)?zuf(['','','shen','qian']):''}]})}while(JSON.stringify(S.soll)===v);S.sollZeigen=false;S.an={};S.akt=null;$('mel').innerHTML=''}
+function pruefen(){const A=S.an,p=[];if(S.m==='ansage'){const f=S.soll.filter(([k,o])=>!A[k]||A[k].c!==o.c||(A[k].ton||'')!==(o.ton||'')),z=Object.keys(A).filter(k=>!S.soll.some(x=>x[0]===k));
+  f.forEach(([k])=>p.push(A[k]?`Schau noch einmal auf die Farbe: ${T[k][2]}.`:'Ein Kleidungsstück fehlt noch.'));z.forEach(k=>p.push(`${T[k][2]} kam in der Ansage nicht vor.`));return mel([...new Set(p)],'<span class="py">Hěn hǎo!</span> Alles stimmt mit der Ansage überein.')}
+ if(!A.txu&&!A.chenshan&&!A.maoyi)p.push('Ein Oberteil fehlt noch.');if(!A.kuzi&&!A.niuzaiku&&!A.qunzi)p.push('Hose oder Rock fehlt noch.');if(!A.xiezi&&!A.yundongxie)p.push('Die Schuhe fehlen noch.');
+ const w=Object.keys(A).reduce((s,k)=>s+T[k][6],0),n=Math.max(0,(24-(S.hi*2+S.lo)/3)/2);
+ if(!p.length){if(w<n-3)p.push('<span class="py">Tài lěng le!</span> Das ist zu dünn. Zieh etwas Wärmeres an.');else if(w>n+5)p.push('<span class="py">Tài rè le!</span> Das ist zu warm. Zieh etwas aus.')}
+ if(S.art==='yu'&&!A.yusan)p.push('<span class="py">Xià yǔ le!</span> Was brauchst du noch?');mel(p,'<span class="py">Hěn héshì!</span> Das passt zum Wetter. Beschreib jetzt die Kleidung.')}
+function mel(p,g){$('mel').innerHTML=`<div class="mel ${p.length?'':'gut'}" role="status">${p.length?p.map(x=>`<p>${x}</p>`).join(''):`<p>${g}</p>`}</div>`}
+// Vorlesen mit der chinesischen Stimme des Geräts
+let stimme=null;const holStimme=()=>{if(!window.speechSynthesis)return;const v=speechSynthesis.getVoices().filter(x=>/^zh[-_]CN/i.test(x.lang)),n=v.find(x=>/Tingting|Xiaoxiao/i.test(x.name))||v[0]||null;if(n!==stimme){stimme=n;zeichne()}};
+function sprich(l){speechSynthesis.cancel();l.forEach(s=>{const u=new SpeechSynthesisUtterance(s.hz);u.voice=stimme;u.lang='zh-CN';u.rate=S.w==='basis'?.75:.95;speechSynthesis.speak(u)})}
+async function echt(){const i=$('echtInfo'),k={bj:[39.9,116.4],sh:[31.23,121.47]}[S.ort];i.textContent='Wetterdaten werden geladen …';
+ try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${k[0]}&longitude=${k[1]}&current=weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=1`,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw 0;const d=await r.json(),c=d.current.weather_code,m=+d.daily.time[0].slice(5,7);
+  S.hi=Math.round(d.daily.temperature_2m_max[0]);S.lo=Math.round(d.daily.temperature_2m_min[0]);S.zeit=m<3||m>11?'w':m<6?'f':m<9?'s':'h';
+  S.art=[71,73,75,77,85,86].includes(c)?'xue':c>=51?'yu':c===45||c===48?'wu':d.current.wind_speed_10m>=30?'feng':c===3?'yin':c===2?'duoyun':'qing';zeichne();
+  i.innerHTML=`Wetter in ${ORT[S.ort][2]}, ${d.current.time.slice(11,16)} Uhr Ortszeit. Daten: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)`}
+ catch(e){i.textContent='Das Wetter lässt sich gerade nicht laden. Stell es selbst ein oder nimm ein zufälliges Wetter.'}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.t){S.t=d.t;history.replaceState(null,'','#'+d.t)}else if(d.w){S.w=d.w;S.sollZeigen=false}else if(d.m){S.m=d.m;S.an={};S.akt=null;$('mel').innerHTML='';if(d.m==='ansage')neueAnsage()}else if(d.f)S.f=d.f;
+ else if(d.o){S.ort=d.o;[S.hi,S.lo]=TYP[S.ort][S.zeit];passend();$('echtInfo').textContent=''}else if(d.z){S.zeit=d.z;[S.hi,S.lo]=TYP[S.ort][d.z];if(S.art==='xue'&&d.z!=='w')S.art='duoyun';passend();$('echtInfo').textContent=''}else if(d.a){S.art=d.a;passend();$('echtInfo').textContent=''}
+ else if(d.k){const g=T[d.k][5];$('mel').innerHTML='';if(S.an[d.k]){if(S.akt===d.k){delete S.an[d.k];S.akt=null}else S.akt=d.k}else{Object.keys(S.an).forEach(k=>{if(T[k][5]===g)delete S.an[k]});S.an[d.k]={c:d.k==='niuzaiku'?'lan':'hui',ton:''};S.akt=d.k}}
+ else if(d.c){const a=S.an[S.akt];a.c=d.c;if(!kannTon(d.c))a.ton='';$('mel').innerHTML=''}else if(d.h!==undefined){S.an[S.akt].ton=d.h;$('mel').innerHTML=''}
+ else switch(b.id){case'zufall':neuesWetter();break;case'neuW':neuesWetter();$('mel').innerHTML='';break;case'echt':echt();return;case'wLoes':$('wSaetze').hidden=!$('wSaetze').hidden;b.textContent=$('wSaetze').hidden?'Lösung zeigen':'Lösung ausblenden';return;case'aLoes':$('aSaetze').hidden=!$('aSaetze').hidden;b.textContent=$('aSaetze').hidden?'Sätze zeigen':'Sätze ausblenden';return;
+  case'wHoer':sprich(wetterSaetze());return;case'aHoer':sprich(Object.keys(T).filter(k=>S.an[k]).map(k=>teilSatz(k,S.an[k])));return;case'sag':sprich(S.soll.map(([k,o])=>teilSatz(k,o)));return;case'lies':S.sollZeigen=true;break;case'neuA':neueAnsage();break;case'zuAnz':S.t='anziehen';S.m='frei';history.replaceState(null,'','#anziehen');scrollTo(0,0);break;case'pruef':pruefen();return;case'aus':S.an={};S.akt=null;$('mel').innerHTML='';break;default:return}
+ zeichne()});
+$('hoch').oninput=e=>{S.hi=+e.target.value;if(S.lo>S.hi)S.lo=S.hi;if(S.art==='xue'&&S.hi>4)S.art='yu';if(S.art==='yu'&&S.hi<0)S.art='xue';zeichne()};$('tief').oninput=e=>{S.lo=+e.target.value;if(S.hi<S.lo)S.hi=S.lo;if(S.art==='xue'&&S.hi>4)S.art='yu';zeichne()};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='wetter'||h==='anziehen'){S.t=h;zeichne()}});
+zeichne();holStimme();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=holStimme;
+</script></body></html>
