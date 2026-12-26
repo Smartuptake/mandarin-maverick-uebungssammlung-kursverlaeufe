@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Online bestellen · Zài wǎngshàng mǎi dōngxi</title>
+<style>
+@font-face{font-family:"Nunito MM";src:url(schrift/NunitoMM-Regular.woff);font-weight:400}@font-face{font-family:"Nunito MM";src:url(schrift/NunitoMM-Bold.woff);font-weight:700}@font-face{font-family:"Fredoka MM";src:url(schrift/FredokaMM-SemiBold.woff);font-weight:600}
+:root{color-scheme:light;--teal:#039A9A;--dunkel:#036F70;--blau:#2271FF;--rot:#B02418;--linie:#D5E6E6;--gelb:#FFF6DC}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#EEF6F6;color:#1d2b2b;font:400 16px/1.42 "Nunito MM",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1.5px solid var(--linie);background:#fff;border-radius:12px;padding:8px 12px;min-height:44px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7FB0FF;outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--teal);background:#E2F4F4;font-weight:700}button:disabled{opacity:.42;cursor:default;text-decoration:line-through}
+header{max-width:1080px;margin:0 auto;padding:14px 16px 10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+h1{font:600 25px/1.15 "Fredoka MM",sans-serif;color:var(--dunkel);margin:0;flex:1 1 260px}h1 .py{font-size:18px;display:block}
+h2{font:600 18px/1.2 "Fredoka MM",sans-serif;color:var(--dunkel);margin:0 0 10px}h3{font:600 16px/1.2 "Fredoka MM",sans-serif;color:var(--dunkel);margin:14px 0 6px}
+.py{color:var(--blau)}.hz{color:var(--rot);font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:1.14em}.de{color:#4c5b5b;font-size:.92em}
+.t .py,.t .hz,.t .de{display:block}
+.um{display:flex;background:#DCEBEB;border-radius:14px;padding:4px;gap:4px}.um button{border:0;background:none;min-height:40px}.um button[aria-pressed=true]{background:#fff;color:var(--dunkel)}
+main{max-width:1080px;margin:0 auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:0 20px;align-items:start;grid-template-areas:"a l" "m l";grid-template-rows:auto 1fr}#links{grid-area:a}#laden{grid-area:l}#mehr{grid-area:m}
+.karte{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px}
+.klein{font-size:13px;color:#5b6b6b}.akt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.haupt{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+ul{margin:0;padding:0;list-style:none}.check li{padding:6px 0 6px 30px;position:relative}.check li::before{content:"";position:absolute;left:0;top:9px;width:17px;height:17px;border:2px solid var(--teal);border-radius:5px}
+.check li.ja::before{background:var(--teal)}.check li.nein::before{border-color:var(--rot);background:var(--rot)}.check li.nein{color:var(--rot)}
+.vok{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}.vok div{background:#EEF7F7;border-radius:10px;padding:7px 10px;line-height:1.25}.vok b{display:block}.neu{font-size:11px;background:#F6C945;border-radius:5px;padding:0 5px;margin-left:4px;color:#1d2b2b}
+/* Ladenfenster */
+#laden{background:#fff;border-radius:26px;border:8px solid #22302f;overflow:hidden;display:flex;flex-direction:column;height:min(760px,calc(100vh - 40px));position:sticky;top:12px}
+.lk{background:var(--dunkel);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px}.lk button{background:none;border:0;color:#fff;padding:4px 8px;display:flex;align-items:center;gap:6px}
+.lk b{font:600 18px "Fredoka MM",sans-serif;flex:1;line-height:1.1}.lk small{display:block;font:400 11.5px "Nunito MM";opacity:.9}.lk svg{width:24px;height:24px}
+.such{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--linie)}.such input{flex:1;min-width:0;border:2px solid var(--teal);border-radius:12px;padding:8px 12px}
+.inh{flex:1;overflow:auto;padding:12px;overscroll-behavior:contain}
+.kat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.kat button{padding:8px;display:flex;flex-direction:column;align-items:center;line-height:1.2}.kat svg{width:84px;height:84px}
+.pl{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.pl button{padding:0 0 10px;text-align:left;overflow:hidden;font-size:14.5px;line-height:1.25;display:flex;flex-direction:column}.pl svg{width:100%;height:120px;background:#F3F6F4;margin-bottom:7px}.pl button>span{padding:0 10px;display:block}
+.preis{font-weight:700;font-size:19px;color:#C2410C}.preis s{font-weight:400;font-size:13px;color:#777;margin-left:5px}
+.gross{background:#F3F6F4;border-radius:14px;text-align:center}.gross svg{height:190px;width:100%}
+.rab{background:#C2410C;color:#fff;border-radius:7px;padding:1px 8px;font-size:13px;font-weight:700}
+.reihe{border-top:1px solid var(--linie);padding:9px 0}.reihe .akt{margin-top:6px}.fk{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:4px 10px;min-height:40px}.fk i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.3)}
+.stern{color:#C98A00;letter-spacing:1px}.unten{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--linie)}.unten button{flex:1;padding:8px 6px;line-height:1.15}
+.chat{display:flex;flex-direction:column;gap:9px}.bl{max-width:86%;padding:8px 12px;border-radius:14px;background:#EEF3F3;align-self:flex-start}.bl.ich{align-self:flex-end;background:#D9F0E0}.bl button{min-height:32px;padding:2px 9px;font-size:13px;margin:5px 6px 0 0}
+.vor{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0}.vor button{flex:none;font-size:14px;min-height:40px;padding:5px 10px;max-width:210px;line-height:1.2}
+.feld label{display:block;font-weight:700;margin:10px 0 3px}.feld input,.feld textarea{width:100%;border:1.5px solid #9DBDBD;border-radius:10px;padding:9px 11px}.feld .f{color:var(--rot);font-size:14px}
+.mel{border-radius:14px;padding:12px 14px;background:var(--gelb);margin:10px 0}.mel.gut{background:#E1F5E6}
+[hidden]{display:none!important}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "l" "m";grid-template-rows:auto;padding:0 8px 30px}#laden{margin-bottom:14px;position:static;height:min(720px,86vh);border-width:5px}header{padding:12px 12px 8px}}
+</style></head><body>
+<header><h1><span class="py">Zài wǎngshàng mǎi dōngxi</span>Online bestellen</h1>
+<div class="um" role="group" aria-label="Weg"><button data-w="basis">Basis</button><button data-w="profi">Profi</button></div>
+<div class="um" role="group" aria-label="Schrift"><button data-s="py">Pinyin</button><button data-s="beide">beides</button><button data-s="hz">Hanzi</button></div></header>
+<main><div id="links"></div><div id="laden" aria-label="Übungsladen"></div><div id="mehr"></div></main>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)],misch=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L=(py,hz,de)=>({py,hz,de});
+// ---------- Waren ----------
+const F={hei:['hēisè','黑色','schwarz','#33343A'],bai:['báisè','白色','weiß','#F7F7F4'],hong:['hóngsè','红色','rot','#CF3530'],lan:['lánsè','蓝色','blau','#2F6FD6'],lv:['lǜsè','绿色','grün','#3B9A4E'],hui:['huīsè','灰色','grau','#9B9EA3'],huang:['huángsè','黄色','gelb','#F0C030'],fen:['fěnsè','粉色','rosa','#F29BB7']};
+const G={S:['xiǎohào','小号','Größe S'],M:['zhōnghào','中号','Größe M'],L:['dàhào','大号','Größe L']};
+// Name, ZEW, Größen?, Art (kleid: dick/dünn · ding: leicht/schwer), Preisspanne
+const T={shoutao:['shǒutào','手套','Handschuhe','shuāng','双',1,'kleid',30,90],wazi:['wàzi','袜子','Socken','shuāng','双',1,'kleid',20,60],maozi:['màozi','帽子','Mütze','dǐng','顶',0,'kleid',40,100],weijin:['wéijīn','围巾','Schal','tiáo','条',0,'kleid',50,130],maoyi:['máoyī','毛衣','Pullover','jiàn','件',1,'kleid',110,260],yurongfu:['yǔróngfú','羽绒服','Daunenjacke','jiàn','件',1,'kleid',300,680],beibao:['bēibāo','背包','Rucksack','ge','个',0,'ding',120,280],shoujike:['shǒujīké','手机壳','Handyhülle','ge','个',0,'ding',20,70],chongdianqi:['chōngdiànqì','充电器','Ladegerät','ge','个',0,'ding',50,140]};
+const dk=(c,p)=>{const h=[1,3,5].map(i=>parseInt(c.substr(i,2),16));return '#'+h.map(v=>Math.round(v*(1-p)).toString(16).padStart(2,'0')).join('')};
+function bild(t,c,m){const a=F[c][3],b=dk(a,.24),s=`stroke="${dk(a,.5)}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`,h=c==='bai'?'#D9DEDD':dk(a,.14);
+ const st=m===1?'M0 0':'',R=(y,x,w)=>m===1?`<rect x="${x}" y="${y}" width="${w}" height="10" fill="${h}"/>`:'';
+ const d={
+ shoutao:[0,1].map(i=>`<g transform="translate(${i?200:0} 0) scale(${i?-1:1} 1)"><path d="M28 172V118Q12 104 14 88Q16 78 26 84L36 96V52Q36 42 43 42Q50 42 50 52V80V42Q50 32 57 32Q64 32 64 42V80V46Q64 37 71 37Q78 37 78 46V84V58Q78 50 84 50Q91 50 91 58V120Q90 134 84 142V172Z" fill="${a}" ${s}/>${R(108,37,50)}<rect x="24" y="150" width="64" height="26" rx="8" fill="${b}" ${s}/>${m===2?`<path d="M58 100l5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z" fill="${h}"/>`:''}</g>`).join(''),
+ wazi:[0,1].map(i=>`<g transform="translate(${i*74} ${i*8})"><path d="M40 24H84V104Q84 114 94 122L112 138Q124 150 114 162Q104 172 88 166L52 148Q38 140 40 122Z" fill="${a}" ${s}/><rect x="37" y="20" width="50" height="22" rx="7" fill="${b}" ${s}/>${R(56,42,40)}${R(76,42,40)}</g>`).join(''),
+ maozi:`<path d="M38 128Q36 52 100 50Q164 52 162 128Z" fill="${a}" ${s}/>${m===1?`<path d="M42 100Q100 86 158 100" fill="none" stroke="${h}" stroke-width="12"/>`:''}${m===2?[62,84,106,128].map(x=>`<path d="M${x+5} 60V122" stroke="${h}" stroke-width="5"/>`).join(''):''}<rect x="28" y="120" width="144" height="36" rx="16" fill="${b}" ${s}/>${m===0?`<circle cx="100" cy="42" r="19" fill="${b}" ${s}/>`:''}`,
+ weijin:`<path d="M48 66Q100 20 152 66Q162 92 142 104Q100 126 58 104Q38 92 48 66Z" fill="${a}" ${s}/><path d="M66 72Q100 48 134 72Q128 88 100 90Q72 88 66 72Z" fill="#F3F6F4" ${s}/><path d="M104 104L148 96L162 172H116Z" fill="${b}" ${s}/><path d="M122 172v12M134 172v12M146 172v12M158 172v12" ${s}/>${m===1?`<path d="M110 128L154 122M114 150L158 146" stroke="${h}" stroke-width="9"/>`:''}`,
+ maoyi:`<path d="M72 40Q100 58 128 40L160 56L188 128L160 140L148 104V172H52V104L40 140L12 128L40 56Z" fill="${a}" ${s}/><path d="M72 40Q100 58 128 40L124 32Q100 46 76 32Z" fill="${b}" ${s}/>${R(92,54,92)}${R(114,54,92)}<rect x="52" y="160" width="96" height="14" fill="${b}" ${s}/>`,
+ yurongfu:`<path d="M66 44H134L164 58L186 140L156 148L150 112V176H50V112L44 148L14 140L36 58Z" fill="${a}" ${s}/><path d="M50 76H150M50 102H150M50 128H150M50 152H150M28 92L46 96M172 92L154 96M22 116L44 122M178 116L156 122" fill="none" stroke="${b}" stroke-width="4"/><path d="M66 46Q100 8 134 46Q118 60 100 60Q82 60 66 46Z" fill="${b}" ${s}/><path d="M100 60V176" ${s}/>`,
+ beibao:`<path d="M80 38Q80 18 100 18Q120 18 120 38" fill="none" ${s} stroke-width="7"/><rect x="26" y="98" width="28" height="58" rx="12" fill="${b}" ${s}/><rect x="146" y="98" width="28" height="58" rx="12" fill="${b}" ${s}/><path d="M46 172V78Q46 34 100 34Q154 34 154 78V172Q154 180 146 180H54Q46 180 46 172Z" fill="${a}" ${s}/><rect x="62" y="110" width="76" height="54" rx="12" fill="${b}" ${s}/><path d="M62 128H138M64 76Q100 66 136 76" fill="none" ${s}/>${m===1?`<rect x="48" y="86" width="104" height="10" fill="${h}"/>`:''}`,
+ shoujike:`<rect x="58" y="16" width="84" height="168" rx="20" fill="${a}" ${s}/><rect x="68" y="27" width="38" height="42" rx="12" fill="#22302f"/><circle cx="80" cy="40" r="7" fill="#7f9a9a"/><circle cx="94" cy="55" r="7" fill="#7f9a9a"/>${m===1?`<path d="M60 110H140M60 128H140" stroke="${h}" stroke-width="9"/>`:m===2?`<path d="M100 148Q72 128 84 112Q94 104 100 116Q106 104 116 112Q128 128 100 148Z" fill="${b}"/>`:''}`,
+ chongdianqi:`<path d="M104 128Q104 176 146 172Q178 168 170 132Q164 110 176 92" fill="none" stroke="${b}" stroke-width="8" stroke-linecap="round"/><path d="M80 24V50M112 24V50" stroke="#8A9696" stroke-width="10" stroke-linecap="round"/><rect x="48" y="46" width="96" height="86" rx="18" fill="${a}" ${s}/><path d="M100 62L82 92H97L91 116L112 84H97Z" fill="${c==='huang'?'#fff':'#F0C030'}"/><rect x="164" y="66" width="24" height="30" rx="5" fill="#8A9696" ${s}/>`}[t];
+ return `<svg viewBox="0 0 200 200" role="img" aria-label="${T[t][2]}, ${F[c][2]}">${d}</svg>`}
+// ---------- Zahlen ----------
+const ZP=['líng','yī','èr','sān','sì','wǔ','liù','qī','bā','jiǔ','shí'],ZH='零一二三四五六七八九十';
+function zahl(n){let p='',h='';const H=Math.floor(n/100),r=n%100;if(H){p=H===2?'liǎng bǎi':ZP[H]+'bǎi';h=(H===2?'两':ZH[H])+'百'}
+ if(r){const z=Math.floor(r/10),e=r%10;if(H)p+=' ';if(z){p+=(z>1?ZP[z]:H?'yī':'')+'shí';h+=(z>1?ZH[z]:H?'一':'')+'十'}else if(H){p+='líng ';h+='零'}
+  if(e){if(z&&e===2)p+='’';p+=ZP[e];h+=ZH[e]}}return[p,h]}
+const kuai=n=>{const z=zahl(n);return L(z[0]+' kuài',z[1]+'块',n+' Kuài')};
+const TAGE=[['míngtiān','明天','morgen',1],['xīngqīwǔ','星期五','am Freitag',1],['xīngqītiān','星期天','am Sonntag',0],['xià ge xīngqī’èr','下个星期二','nächsten Dienstag',0]];
+// ---------- Aufträge ----------
+const WER={Ben:['Ben','Ben','m'],Lulu:['Lulu','Lulu','f'],Anan:['Ānān','安安','f'],Xiaoming:['Xiǎomíng','小明','m']};
+function auftrag(v){const t=v.t||rnd(Object.keys(T)),W=T[t],c=v.c||rnd(Object.keys(F)),g=W[5]?(v.g||rnd(['S','M','L'])):null;
+ let budget=v.b||Math.round((W[7]+(W[8]-W[7])*(.45+Math.random()*.3))/10)*10;return{t,c,g,b:budget,wer:v.wer||rnd(Object.keys(WER)),nr:v.nr||0}}
+const FEST=[{t:'shoutao',c:'hei',g:'L',b:60,wer:'Ben',nr:1},{t:'beibao',c:'lan',b:180,wer:'Lulu',nr:2},{t:'weijin',c:'hong',b:90,wer:'Anan',nr:3},{t:'chongdianqi',c:'bai',b:80,wer:'Xiaoming',nr:4}];
+const eig=t=>T[t][6]==='kleid'?['hòu','厚','dick und warm']:['qīng','轻','leicht'];
+function brief(a){const W=T[a.t],c=F[a.c],k=kuai(a.b),e=eig(a.t),r=[L(`Wǒ xūyào ${W[0]}.`,`我需要${W[1]}。`,`Ich brauche ${W[2]}.`),
+ L(`Wǒ xiǎng yào ${c[0]} de${a.g?', '+G[a.g][0]:''}.`,`我想要${c[1]}的${a.g?'，'+G[a.g][1]:''}。`,`Ich möchte ${c[2]}${a.g?', '+G[a.g][2]:''}.`),L(`Wǒ zhǐ yǒu ${k.py}.`,`我只有${k.hz}。`,`Ich habe nur ${k.de}.`)];
+ if(S.w==='profi')r.push(L(`${cap(W[0])} yào ${e[0]} yīdiǎnr.`,`${W[1]}要${e[1]}一点儿。`,`${W[2]}: lieber ${e[2]}.`));
+ r.push(L('Xīngqīliù wǒmen qù Chángchéng, kuàidì xīngqīwǔ yào dào!','星期六我们去长城，快递星期五要到！','Am Samstag fahren wir zur Großen Mauer, das Paket muss am Freitag da sein!'));return r}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+let pid=0;
+function ware(t,o={}){const W=T[t],stufe=x=>Math.max(20,Math.round(x/10)*10);const farben=o.farben||misch(Object.keys(F)).slice(0,3);
+ return{id:++pid,t,preis:o.preis||stufe(W[7]+Math.random()*(W[8]-W[7])),alt:o.alt,farben,gr:W[5]?(o.gr||misch(['S','M','L']).slice(0,2+Math.floor(Math.random()*2))):null,tag:o.tag!=null?o.tag:Math.floor(Math.random()*4),gut:o.gut!=null?o.gut:Math.random()<.65,eig:o.eig!=null?o.eig:Math.random()<.5,m:Math.floor(Math.random()*3),ver:Math.floor(Math.random()*5),gefragt:{},rabatt:0,ziel:!!o.ziel}}
+// genau ein Angebot erfüllt alles, jedes andere verletzt eine Bedingung
+function regal(a){const r=[],z=(x)=>{const o=misch(Object.keys(F).filter(f=>f!==a.c)).slice(0,2);return x?o:misch([a.c,...o])},gr=ok=>T[a.t][5]?(ok?misch([a.g,rnd(['S','M','L'].filter(x=>x!==a.g))]):['S','M','L'].filter(x=>x!==a.g)):null;
+ const p=S.w==='profi',ok=p?Math.floor(a.b/.9/10)*10:a.b-10,bil=Math.max(20,a.b-10),basis={farben:z(),gr:gr(1),tag:1,gut:true,eig:true,preis:bil};
+ r.push(ware(a.t,{...basis,preis:ok>a.b&&ok*.9<=a.b?ok:bil,ziel:true,tag:rnd([0,1])}));
+ r.push(ware(a.t,{...basis,farben:z(),preis:Math.max(a.b+30,Math.round(a.b*1.5/10)*10)}));
+ r.push(ware(a.t,{...basis,farben:z(),tag:rnd([2,3]),preis:bil}));
+ r.push(ware(a.t,{...basis,farben:z(1)}));
+ if(T[a.t][5])r.push(ware(a.t,{...basis,farben:z(),gr:gr(0)}));
+ if(p)r.push(ware(a.t,{...basis,farben:z(),eig:false}));
+ return misch(r)}
+function name(p){const W=T[p.t],k=W[6]==='kleid',v=S.w==='profi'?1+p.ver%3:p.ver%5;
+ return [k?(p.eig?L(`Hòu ${W[0]}, hěn nuǎnhuo`,`厚${W[1]}，很暖和`,`${W[2]}, dick und warm`):L(`Báo ${W[0]}, hěn qīng`,`薄${W[1]}，很轻`,`${W[2]}, dünn und leicht`)):(p.eig?L(`${cap(W[0])}, hěn qīng`,`${W[1]}，很轻`,`${W[2]}, sehr leicht`):L(`${cap(W[0])}, hěn dà`,`${W[1]}，很大`,`${W[2]}, sehr groß`)),
+ L(`Liúxíng de ${W[0]}`,`流行的${W[1]}`,`${W[2]}, gerade in Mode`),L(`Piàoliang de ${W[0]}`,`漂亮的${W[1]}`,`${W[2]}, schön`),L(`Xīn ${W[0]}, jīntiān dǎzhé!`,`新${W[1]}，今天打折！`,`${W[2]}, neu, heute mit Rabatt!`),L(`Piányi de ${W[0]}`,`便宜的${W[1]}`,`${W[2]}, günstig`)][v]}
+function meinungen(p){const k=T[p.t][6]==='kleid',r=[];
+ r.push(p.gut?[5,L('Zhìliàng hěn hǎo, wǒ hěn xǐhuān!','质量很好，我很喜欢！','Die Qualität ist sehr gut, es gefällt mir sehr!')]:[2,L('Yánsè hěn piàoliang, kěshì zhìliàng bù hǎo.','颜色很漂亮，可是质量不好。','Die Farbe ist schön, aber die Qualität ist nicht gut.')]);
+ if(S.w==='basis')r.push(k?(p.eig?[5,L('Hěn nuǎnhuo! Dōngtiān chuān hěn héshì.','很暖和！冬天穿很合适。','Sehr warm! Passt gut für den Winter.')]:[3,L('Yǒudiǎnr báo. Dōngtiān hěn lěng!','有点儿薄。冬天很冷！','Etwas dünn. Im Winter ist es kalt!')]):(p.eig?[5,L('Hěn qīng, hěn fāngbiàn!','很轻，很方便！','Sehr leicht, sehr praktisch!')]:[3,L('Yǒudiǎnr zhòng.','有点儿重。','Etwas schwer.')]));
+ r.push([4,L('Kèfú hěn hǎo. Bù zhīdào de, nǐ kěyǐ wèn.','客服很好。不知道的，你可以问。','Der Kundenservice ist gut. Was du nicht weißt, kannst du fragen.')]);return r}
+// ---------- Zustand ----------
+const S={w:'basis',s:'py',a:null,v:'home',ps:[],alle:[],p:null,wahl:{},chat:[],de:false,ziel:'home',q:'',best:null,rek:null,mitde:{},voc:false,ein:'',fehler:{},form:{},meldung:'',log:[],text:''};
+const txt=(l,de)=>`<span class="t">${S.s!=='hz'?`<span class="py">${esc(l.py)}</span>`:''}${S.s!=='py'?`<span class="hz">${l.hz}</span>`:''}${de?`<span class="de">${esc(l.de)}</span>`:''}</span>`;
+const wort=(w,de)=>txt(L(w[0],w[1],w[2]),de);
+const end=p=>Math.round(p.preis*(p.rabatt?.9:1));
+function neu(a){S.a=a;S.alle=[];Object.keys(T).forEach(t=>{S.alle.push(...(t===a.t&&!a.frei?regal(a):[ware(t),ware(t),ware(t),ware(t)]))});Object.assign(S,{v:'home',p:null,wahl:{},best:null,rek:null,q:'',form:{},fehler:{},meldung:'',log:[],text:'',ein:''});malen()}
+const FREI={frei:1,b:300,t:'shoutao',c:'hei',wer:'Ben',nr:9};
+// ---------- Suche ----------
+const platt=s=>s.toLowerCase().normalize('NFD').replace(/ü/g,'u').replace(/[\u0300-\u036f]/g,'');
+const eng=s=>platt(s).replace(/[^a-z0-9\u4e00-\u9fff]/g,'');
+function suche(q){const e=eng(q);S.q=q;S.meldung='';if(!e){S.v='home';return malen()}
+ const t=Object.keys(T).filter(k=>e.includes(k)||e.includes(T[k][1])||(e.length>2&&(k.startsWith(e)||T[k][1].includes(e)))),c=Object.keys(F).find(k=>e.includes(k+'se')||e.includes(F[k][1]));
+ if(!t.length&&!c){S.ps=[];S.v='liste';S.meldung='nix';return malen()}
+ S.ps=S.alle.filter(p=>(!t.length||t.includes(p.t))&&(!c||p.farben.includes(c)));S.v='liste';malen()}
+// ---------- Chat ----------
+function antwort(roh){const p=S.p,W=T[p.t],k=W[6]==='kleid';let e=eng(roh);const r=[];const hat=(...x)=>x.some(y=>e.includes(y));const weg=(...x)=>x.forEach(y=>e=e.split(y).join('#'));
+ weg('xihuan','喜欢','tuijian','推荐','zhongguo','中国','zhongwen');const zeit=hat('shenmeshihou','什么时候','jitian','几天','naitian','natian','哪天','mingtian','明天','xingqi','星期','kuaidi','快递');weg('shihou','时候');
+ const farbe=Object.keys(F).filter(f=>hat(f+'se',F[f][1])),gr=Object.keys(G).filter(g=>hat(platt(G[g][0]),G[g][1]));weg('zhonghao','zhongse');
+ if(hat('zhiliang','质量')){p.gefragt.zhi=1;r.push(p.gut?L('Zhìliàng hěn hǎo! Hěn duō rén dōu xǐhuān.','质量很好！很多人都喜欢。','Die Qualität ist sehr gut! Sie gefällt vielen Leuten.'):L('Zhìliàng hái kěyǐ. Zhè ge hěn piányi.','质量还可以。这个很便宜。','Die Qualität ist ganz okay. Es ist sehr günstig.'))}
+ if(farbe.length){const f=farbe[0];r.push(p.farben.includes(f)?L(`Yǒu ${F[f][0]} de!`,`有${F[f][1]}的！`,`Ja, gibt es in ${F[f][2]}!`):L(`Duìbuqǐ, wǒmen méi yǒu ${F[f][0]} de.`,`对不起，我们没有${F[f][1]}的。`,`Tut mir leid, in ${F[f][2]} haben wir es nicht.`))}
+ else if(hat('yanse','颜色')){const f=p.farben.map(x=>F[x]),n=f.length;r.push(L('Wǒmen yǒu '+f.slice(0,-1).map(x=>x[0]+' de').join(', ')+' hé '+f[n-1][0]+' de.','我们有'+f.slice(0,-1).map(x=>x[1]+'的').join('、')+'和'+f[n-1][1]+'的。','Wir haben '+f.slice(0,-1).map(x=>x[2]).join(', ')+' und '+f[n-1][2]+'.'))}
+ if(gr.length||hat('jihao','几号','daxiao','大小')){p.gefragt.gr=1;if(!p.gr)r.push(L('Zhè ge zhǐ yǒu yī ge dàxiǎo.','这个只有一个大小。','Das gibt es nur in einer Größe.'));else if(gr.length)r.push(p.gr.includes(gr[0])?L(`Yǒu ${G[gr[0]][0]}!`,`有${G[gr[0]][1]}！`,`Ja, ${G[gr[0]][2]} ist da!`):L(`Duìbuqǐ, wǒmen méi yǒu ${G[gr[0]][0]}.`,`对不起，我们没有${G[gr[0]][1]}。`,`Tut mir leid, ${G[gr[0]][2]} haben wir nicht.`));else{const g=['S','M','L'].filter(x=>p.gr.includes(x)).map(x=>G[x]);r.push(L('Wǒmen yǒu '+g.map(x=>x[0]).join(' hé ')+'.','我们有'+g.map(x=>x[1]).join('和')+'。','Wir haben '+g.map(x=>x[2]).join(' und ')+'.'))}}
+ if(hat('pianyi','便宜','dazhe','打折','taigui','太贵')){if(p.rabatt)r.push(L('Bù hǎoyìsi, bù kěyǐ zài piányi le!','不好意思，不可以再便宜了！','Entschuldigung, billiger geht es nicht mehr!'));else{p.rabatt=1;const z=kuai(end(p));r.push(L(`Hǎo ba! Gěi nǐ dǎ jiǔ zhé: ${z.py}.`,`好吧！给你打九折：${z.hz}。`,`Na gut! Du bekommst 10 Prozent Rabatt: ${z.de}.`))}}
+ else if(hat('duoshaoqian','多少钱','jiaqian','价钱','zenmemai','怎么卖')){const z=kuai(end(p));r.push(L(`Zhè ge ${z.py}.`,`这个${z.hz}。`,`Das kostet ${z.de}.`))}
+ if(hat('huanma','keyihuan','huanhuo','换')||hat('tuima','keyitui','退')||(hat('huan')&&!hat('huanying'))){r.push(L('Kěyǐ! Qī tiān kěyǐ huàn, yě kěyǐ tuì.','可以！七天可以换，也可以退。','Ja! Sieben Tage kannst du umtauschen oder zurückgeben.'))}
+ if(zeit){p.gefragt.tag=1;const d=TAGE[p.tag];r.push(L(`Jīntiān mǎi, kuàidì ${d[0]} dào.`,`今天买，快递${d[1]}到。`,`Heute gekauft, kommt das Paket ${d[2]}.`))}
+ weg('haibu','houtian');
+ if(k&&(hat('nuanhuo','暖和','houma','houbuhou','henhou','厚','baoma','baobubao','薄','lengma','lengbuleng','冷'))){p.gefragt.eig=1;r.push(p.eig?L('Hěn hòu, hěn nuǎnhuo! Dōngtiān chuān hěn héshì.','很厚，很暖和！冬天穿很合适。','Sehr dick, sehr warm! Passt gut für den Winter.'):L('Yǒudiǎnr báo. Dōngtiān chuān kěnéng huì lěng.','有点儿薄。冬天穿可能会冷。','Etwas dünn. Im Winter ist es vielleicht kalt.'))}
+ if(!k&&hat('zhong','重','qingma','qingbuqing','henqing','轻')){p.gefragt.eig=1;r.push(p.eig?L('Bù zhòng, hěn qīng! Dài zhe hěn fāngbiàn.','不重，很轻！带着很方便。','Nicht schwer, sehr leicht! Praktisch zum Mitnehmen.'):L('Yǒudiǎnr zhòng.','有点儿重。','Etwas schwer.'))}
+ if(!r.length&&hat('xiexie','谢谢','zaijian','再见'))r.push(L('Bù kèqi, qīn! Zàijiàn!','不客气，亲！再见！','Gern geschehen! Auf Wiedersehen!'));
+ if(!r.length&&hat('nihao','ninhao','你好','您好'))r.push(L('Qīn, nǐ hǎo! Nǐ xiǎng wèn shénme?','亲，你好！你想问什么？','Hallo! Was möchtest du fragen?'));
+ if(!r.length)return[L('Bù hǎoyìsi, qīn, wǒ bù dǒng. Qǐng nǐ zài shuō yī cì!','不好意思，亲，我不懂。请你再说一次！','Entschuldigung, ich verstehe nicht. Bitte sag es noch einmal!')];return r.slice(0,3)}
+// Paket ist da: was stimmt nicht?
+const PROB={klein:{b:'Zu Hause probierst du die Ware an: viel zu klein!',k:['taixiao','太小','xiao','小','buheshi','不合适','dahao','大号'],m:t=>L(`${cap(T[t][0])} tài xiǎo le. Wǒ kěyǐ huàn ma?`,`${T[t][1]}太小了。我可以换吗？`,`${T[t][2]}: zu klein. Kann ich umtauschen?`),h:['Tài xiǎo le.','Bù héshì.']},
+ farbe:{b:'Du machst das Paket auf: Die Farbe ist falsch!',k:['yanse','颜色','bushi','不是','cuo','错'],m:(t,c)=>L(`Yánsè bù duì! Wǒ yào de shì ${F[c][0]} de. Wǒ kěyǐ huàn ma?`,`颜色不对！我要的是${F[c][1]}的。我可以换吗？`,`Die Farbe stimmt nicht! Ich wollte ${F[c][2]}. Kann ich umtauschen?`),h:['Yánsè bù duì!','Wǒ yào de shì … de.']},
+ kaputt:{b:'Du machst das Paket auf: Die Ware ist kaputt!',k:['huaile','huai','坏'],m:t=>L(`${cap(T[t][0])} huài le. Wǒ kěyǐ tuì ma?`,`${T[t][1]}坏了。我可以退吗？`,`${T[t][2]}: kaputt. Kann ich es zurückgeben?`),h:['… huài le.','Wǒ kěyǐ huàn ma?','Wǒ kěyǐ tuì ma?']}};
+function rekAntwort(roh){let e=eng(roh).split('xihuan').join('#').split('喜欢').join('#');const R=S.rek,P=PROB[R.typ];if(P.k.some(x=>e.includes(x)))R.prob=1;if(/tui|退/.test(e))R.wunsch='tui';else if(/huan|换/.test(e))R.wunsch='huan';
+ if(R.prob&&R.wunsch){R.fertig=1;return[L('Duìbuqǐ, qīn! Méi wèntí.','对不起，亲！没问题。','Entschuldigung! Kein Problem.'),R.wunsch==='tui'?L('Nǐ kěyǐ tuì. Qián míngtiān jiù dào.','你可以退。钱明天就到。','Du kannst es zurückgeben. Das Geld ist morgen da.'):L('Nǐ kěyǐ huàn. Xīn de míngtiān jiù dào.','你可以换。新的明天就到。','Du kannst umtauschen. Das neue ist morgen da.')]}
+ if(R.prob)return[L('Duìbuqǐ, qīn! Nǐ xiǎng huàn háishi xiǎng tuì?','对不起，亲！你想换还是想退？','Entschuldigung! Möchtest du umtauschen oder zurückgeben?')];
+ return[R.wunsch?L('Kěyǐ, qīn! Wèishénme? Yǒu shénme wèntí?','可以，亲！为什么？有什么问题？','Ja! Warum? Was ist das Problem?'):L('Bù hǎoyìsi, qīn, yǒu shénme wèntí?','不好意思，亲，有什么问题？','Entschuldigung, was ist das Problem?')]}
+let tippt=0;
+function senden(){const f=$('msg'),v=f.value.trim();if(!v||tippt)return;S.ein='';tippt=1;S.chat.push({ich:1,roh:v});S.log.push('Ben: '+v);malen();const lauf=S.chat;
+ setTimeout(()=>{tippt=0;const a=S.rek?rekAntwort(v):antwort(v);a.forEach(l=>{lauf.push({l});S.log.push('Kèfú: '+l.py)});malen()},700)}
+// ---------- Prüfen ----------
+function check(){const a=S.a,b=S.best,p=b.p;if(a.frei)return[[b.summe<=a.b,`Budget: höchstens ${a.b} Kuài`]];const r=[[p.t===a.t,T[a.t][2]],[b.c===a.c,`Farbe: ${F[a.c][2]}`]];if(a.g)r.push([b.g===a.g,G[a.g][2]]);r.push([b.summe<=a.b,`höchstens ${a.b} Kuài`]);if(S.w==='profi')r.push([p.eig,eig(a.t)[2]]);r.push([!!TAGE[p.tag][3],'spätestens am Freitag da']);return r}
+function bestellen(){const f=S.form,F0={};if(eng(f.name||'')!=='ben')F0.name='Schreib: Ben';if((f.tel||'').replace(/\D/g,'')!=='13800138000')F0.tel='Schau auf die Datenkarte: 11 Ziffern.';const o=eng(f.ort||'');if(!((o.includes('yinxinghutong')||o.includes('银杏胡同'))&&/8|ba|八/.test(o)))F0.ort='Straße und Hausnummer von der Datenkarte.';S.fehler=F0;if(Object.keys(F0).length)return malen();
+ S.best={p:S.p,c:S.wahl.c,g:S.wahl.g,summe:end(S.p)};S.v='bezahlt';S.log.push(`Bestellt: ${T[S.p.t][0]}, ${F[S.wahl.c][0]}${S.wahl.g?', '+G[S.wahl.g][0]:''}, ${end(S.p)} kuài`);malen()}
+function paket(){const p=S.best.p,m=['farbe','kaputt'];if(p.gr)m.push('klein');S.rek={typ:rnd(m)};S.p=p;S.chat=[{l:L('Qīn, nǐ hǎo! Kuàidì dào le ma?','亲，你好！快递到了吗？','Hallo! Ist das Paket angekommen?')}];S.v='chat';malen()}
+// ---------- Ansicht ----------
+const I={z:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',h:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M6 9v11h12V9M10 20v-6h4v6"/></svg>'};
+const kopf=(z)=>`<div class="lk">${z?`<button data-z="${z}" aria-label="Zurück">${I.z}</button>`:I.h}<b>${S.s==='hz'?'胡同网店':'Hútòng Wǎngdiàn'}<small>Übungsladen: Hier wird nichts wirklich gekauft.</small></b></div>`;
+const suchf=()=>`<form class="such" id="sf"><input id="q" value="${esc(S.q)}" placeholder="z. B. màozi oder 帽子" aria-label="Suche in Pinyin oder Hanzi" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="haupt" aria-label="Suchen">${wort(['Sōusuǒ','搜索'],0).replace(/class="(py|hz)"/g,'style="color:#fff"')}</button></form>`;
+const sterne=n=>`<span class="stern" aria-label="${n} von 5 Sternen">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`;
+function laden(){const p=S.p;let h='';
+ if(!S.a)return kopf()+`<div class="inh"><div class="mel">Wähle zuerst links einen Auftrag.</div><div class="kat">${Object.keys(T).slice(0,6).map((t,i)=>`<button disabled style="text-decoration:none;opacity:.6">${bild(t,Object.keys(F)[i],0)}</button>`).join('')}</div></div>`;
+ if(S.v==='home')h=kopf()+suchf()+`<div class="inh"><div class="kat">${Object.keys(T).map((t,i)=>`<button data-t="${t}">${bild(t,Object.keys(F)[(i*3+2)%8],i%3)}${S.w==='basis'?wort(T[t]):''}</button>`).join('')}</div></div>`.replace(S.w==='profi'?/data-t="\w+"/g:/^$/,'disabled style="text-decoration:none;opacity:.75"');
+ else if(S.v==='liste')h=kopf('home')+suchf()+`<div class="inh">${S.meldung?`<div class="mel">${txt(L('Duìbuqǐ, méi yǒu zhè ge.','对不起，没有这个。','Tut mir leid, das gibt es nicht.'),1)}<p class="klein" style="margin:6px 0 0">Such mit dem chinesischen Wort, in Pinyin (mit oder ohne Töne) oder in Hanzi.</p></div>`:''}<div class="pl">${S.ps.map(p=>`<button data-p="${p.id}">${bild(p.t,(S.a.c&&p.farben.includes(S.a.c)&&eng(S.q).includes(S.a.c+'se'))?S.a.c:p.farben[0],p.m)}<span>${txt(name(p))}</span><span class="preis">¥ ${end(p)}</span><span>${sterne(p.gut?5:3)}</span></button>`).join('')}</div></div>`;
+ else if(S.v==='ware'){const W=T[p.t],c=S.wahl.c||p.farben[0],d=S.mitde.w,nf=l=>`<span class="de">${l}</span>`;
+  h=kopf('liste')+`<div class="inh"><div class="gross">${bild(p.t,c,p.m)}</div><p style="font-size:18px;margin:10px 0 4px">${txt(name(p),d)}</p><div class="preis">¥ ${end(p)}${p.rabatt?`<s>¥ ${p.preis}</s> <span class="rab">dǎ jiǔ zhé</span>`:''}</div>
+  <div class="reihe">${wort(['Yánsè','颜色','Farbe'],d)}<div class="akt">${p.farben.map(f=>`<button class="fk" data-c="${f}" aria-pressed="${S.wahl.c===f}"><i style="background:${F[f][3]}"></i>${wort(F[f],d)}</button>`).join('')}</div></div>
+  ${p.gr?`<div class="reihe">${wort(['Dàxiǎo','大小','Größe'],d)}<div class="akt">${['S','M','L'].map(g=>`<button class="fk" data-g="${g}" aria-pressed="${S.wahl.g===g}" ${p.gr.includes(g)?'':'disabled'}>${wort(G[g],d)}</button>`).join('')}</div></div>`:''}
+  <div class="reihe">${wort(['Kuàidì','快递','Paketdienst'],d)}${p.gefragt.tag?txt(L(`Jīntiān mǎi, ${TAGE[p.tag][0]} dào.`,`今天买，${TAGE[p.tag][1]}到。`,`Heute gekauft, ${TAGE[p.tag][2]} da.`),d):txt(L('Shénme shíhou dào? Qǐng wèn kèfú!','什么时候到？请问客服！','Wann kommt es an? Bitte den Kundenservice fragen!'),d)}</div>
+  <div class="reihe">${wort(['Píngjià','评价','Bewertungen'],d)}${meinungen(p).map(([n,l])=>`<div style="margin-top:7px">${sterne(n)}${txt(l,d)}</div>`).join('')}</div>
+  <div class="akt"><button data-de="w">${d?'Deutsch ausblenden':'Deutsch zeigen'}</button></div>${S.meldung?`<div class="mel">${S.meldung}</div>`:''}</div>
+  <div class="unten"><button data-go="chat">${wort(['Wèn kèfú','问客服','Kundenservice fragen'],S.w==='basis')}</button><button class="haupt" data-go="kasse">${wort(['Gòuwùchē','购物车','Warenkorb'],S.w==='basis').replace(/class="(py|hz|de)"/g,'style="color:#fff;display:block"')}</button></div>`}
+ else if(S.v==='chat'){const R=S.rek,vor=R?PROB[R.typ].h:['Nǐ hǎo!','Zhìliàng zěnmeyàng?','Shénme shíhou dào?','Yǒu … de ma?',...(p.gr?['Yǒu … ma?']:[]),T[p.t][6]==='kleid'?'Nuǎnhuo ma?':'Zhòng ma?','Kěyǐ piányi yīdiǎnr ma?','Kěyǐ huàn ma?','Xièxie, zàijiàn!'];
+  h=kopf(R?'':'ware')+`<div class="inh" id="cl">${R?`<div class="mel"><b>Das Paket ist da.</b> ${PROB[R.typ].b} Schreib dem Kundenservice: Was ist das Problem, und was möchtest du?</div><div class="gross" style="margin-bottom:10px">${bild(p.t,R.typ==='farbe'?Object.keys(F).find(f=>f!==S.best.c&&!p.farben.includes(f)):S.best.c,p.m).replace('<svg','<svg style="height:120px;'+(R.typ==='klein'?'transform:scale(.6)':R.typ==='kaputt'?'transform:rotate(-14deg);filter:grayscale(.35)':'')+'"').replace('</svg>',R.typ==='kaputt'?'<path d="M104 70L90 96L112 104L94 140" fill="none" stroke="#fff" stroke-width="9"/><path d="M104 70L90 96L112 104L94 140" fill="none" stroke="#B02418" stroke-width="4"/></svg>':'</svg>')}</div>`:''}<div class="chat">${S.chat.map((m,i)=>m.ich?`<div class="bl ich py">${esc(m.roh)}</div>`:`<div class="bl">${txt(m.l,S.mitde['m'+i])}<button data-de="m${i}">${S.mitde['m'+i]?'ohne Deutsch':'Deutsch'}</button>${stimme?`<button data-hoer="${i}">Anhören</button>`:''}</div>`).join('')}${tippt?'<div class="bl">…</div>':''}</div>
+  ${R&&R.fertig?`<div class="mel gut"><b>Geschafft!</b> Dein Problem ist gelöst.</div><button class="haupt" data-go="bewertung">Weiter: Bewertung schreiben</button><details style="margin-top:10px"><summary>So kann es klingen</summary>${txt(PROB[R.typ].m(p.t,S.best.c),1)}</details>`:''}</div>
+  ${S.w==='basis'&&!(R&&R.fertig)?`<div class="vor">${vor.map(v=>`<button data-vor="${esc(v)}" class="py">${v}</button>`).join('')}</div>`:''}
+  ${R&&R.fertig?'':`<form class="such" id="cf" style="border:0"><input id="msg" value="${esc(S.ein)}" placeholder="Schreib in Pinyin oder Hanzi" aria-label="Nachricht" autocomplete="off" autocapitalize="sentences" spellcheck="false"><button class="haupt">Senden</button></form>`}`}
+ else if(S.v==='kasse'){const x=S.form,e=S.fehler,b=S.w==='basis',fe=(id,w,m)=>`<label for="f_${id}">${wort(w,b)}</label><input id="f_${id}" data-f="${id}" value="${esc(x[id]||'')}" autocomplete="off" ${m||''}>${e[id]?`<div class="f">${e[id]}</div>`:''}`;
+  h=kopf('ware')+`<div class="inh"><div style="display:flex;gap:12px;align-items:center"><div style="width:92px">${bild(p.t,S.wahl.c,p.m)}</div><div>${txt(name(p))}${wort(F[S.wahl.c])}${S.wahl.g?wort(G[S.wahl.g]):''}<span class="preis">¥ ${end(p)}</span></div></div>
+  <div class="feld">${fe('name',['Míngzi','名字','Name'])}${fe('tel',['Diànhuà','电话','Telefon'],'inputmode="numeric"')}${fe('ort',['Dìzhǐ','地址','Adresse'])}</div><p class="klein">Nimm nur Bens erfundene Daten von der Karte, nie deine eigenen. Nichts wird gespeichert oder gesendet.</p></div>
+  <div class="unten"><button class="haupt" data-go="bestellen">${wort(['Xiàdān, sǎo mǎ','下单，扫码','bestellen und per Code bezahlen'],b).replace(/class="(py|hz|de)"/g,'style="color:#fff;display:block"')}</button></div>`}
+ else if(S.v==='bezahlt'){const r=check(),gut=r.every(x=>x[0]),b=S.best;
+  h=kopf('')+`<div class="inh"><div class="gross">${bild(b.p.t,b.c,b.p.m)}</div><h2 style="margin-top:12px">Bestellt und bezahlt: ¥ ${b.summe}</h2><div class="mel ${gut?'gut':''}"><b>${S.a.frei?'Ben':WER[S.a.wer][0]}:</b> ${gut?txt(L('Tài hǎo le! Xièxie!','太好了！谢谢！','Super! Danke!'),1):txt(L('Āiyā! Zhè ge bù héshì …','哎呀！这个不合适……','Oje! Das passt nicht …'),1)}</div><ul class="check">${r.map(x=>`<li class="${x[0]?'ja':'nein'}">${x[1]}${x[0]?'':' – stimmt nicht'}</li>`).join('')}</ul>
+  <div class="akt">${gut?'<button class="haupt" data-go="paket">Das Paket kommt …</button>':'<button class="haupt" data-go="zurueck">Zurückgeben und neu suchen</button>'}</div></div>`}
+ else if(S.v==='bewertung')h=kopf('')+`<div class="inh"><h2>Schreib eine Bewertung</h2><p>Wie waren Ware, Paket und Kundenservice? Schreib zwei oder drei Sätze.</p><div class="akt" style="margin:0 0 8px">${[1,2,3,4,5].map(n=>`<button data-st="${n}" aria-pressed="${S.st===n}" aria-label="${n} Sterne">${n} ★</button>`).join('')}</div><div class="feld"><textarea id="bw" rows="5" aria-label="Bewertung">${esc(S.text)}</textarea></div>
+  ${S.w==='basis'?`<div class="mel"><span class="py">Zhìliàng …<br>Yánsè …, kěshì …<br>Kèfú hěn …<br>Wǒ (bù) xǐhuān …, yīnwèi …</span></div>`:''}<button class="haupt" data-go="ende">Fertig</button></div>`;
+ else if(S.v==='ende')h=kopf('')+`<div class="inh"><h2>Dein Einkauf</h2><div class="mel gut">Gesucht, gelesen, gefragt, bestellt und reklamiert.</div><h3>Dein Chat</h3><p class="py" style="white-space:pre-wrap;margin:0">${esc(S.log.join('\n'))}</p><h3>Deine Bewertung${S.st?` · ${S.st} ★`:''}</h3><p class="py" style="white-space:pre-wrap;margin:0">${esc(S.text||'–')}</p><div class="akt"><button data-go="kopie" id="kop">Text kopieren</button><button class="haupt" data-go="zufall">Neuer Auftrag</button></div></div>`;
+ return h}
+const VOK=[['wǎngdiàn','网店','Onlineshop',1],['sōusuǒ','搜索','suchen (im Internet)',1],['kèfú','客服','Kundenservice',1],['gòuwùchē','购物车','Warenkorb',1],['xiàdān','下单','bestellen (online)',1],['píngjià','评价','Bewertung',1],['dàxiǎo','大小','Größe',1],['qīn','亲','„Liebe/r“, so grüßen Shops im Chat',1],['wǎngshàng','网上','online'],['kuàidì','快递','Paketdienst, Paket'],['zhìliàng','质量','Qualität'],['dǎzhé','打折','Rabatt geben'],['héshì','合适','passend'],['huàn','换','umtauschen'],['tuì','退','zurückgeben'],['sǎo mǎ','扫码','Code scannen'],['hòu','厚','dick (Kleidung)'],['báo','薄','dünn (Kleidung)'],['qīng','轻','leicht'],['zhòng','重','schwer'],['huài','坏','kaputt']];
+function links(){const a=S.a,b=S.w==='basis';let h='',m='';
+ if(!a||S.auswahl)h=`<div class="karte"><h2>Wähle einen Auftrag</h2><p style="margin:0 0 10px">Du bist Ben. Es ist Mittwoch. Am Samstag fahrt ihr zur Großen Mauer, und es fehlen noch Sachen. Bestell sie online.</p><div class="akt" style="flex-direction:column">${FEST.map((x,i)=>`<button data-auf="${i}" style="text-align:left;display:flex;align-items:center;gap:12px"><span style="width:46px;flex:none;line-height:0">${bild(x.t,x.c,0)}</span><span><b>Auftrag ${i+1}</b> · ${WER[x.wer][0]} braucht etwas</span></button>`).join('')}<button data-go="zufall" class="haupt">Zufälliger Auftrag</button><button data-go="frei">Freier Einkauf: 300 Kuài für die Reise</button></div></div>`;
+ else if(a.frei)h=`<div class="karte"><h2>Freier Einkauf</h2><p style="margin:0">Such etwas aus, das du auf der Reise brauchst. Du hast <b>300 Kuài</b>. Frag vor dem Bestellen mindestens zweimal im Chat nach.</p><div class="akt"><button data-go="aus">Anderer Auftrag</button></div></div>`;
+ else h=`<div class="karte"><h2>Nachricht von ${WER[a.wer][0]}${a.wer==='Ben'?' (dein Notizzettel)':''}</h2><div style="font-size:18px">${brief(a).map(l=>`<div style="margin-bottom:5px">${txt(l,S.mitde.b)}</div>`).join('')}</div><div class="akt"><button data-de="b">${S.mitde.b?'Deutsch ausblenden':'Deutsch zeigen'}</button>${stimme?'<button data-hoer="b">Anhören</button>':''}<button data-go="aus">Anderer Auftrag</button></div></div>`;
+ if(a&&!S.auswahl)h+=`<div class="karte"><h2>So gehst du vor</h2><ul class="check"><li>Such die Ware in Pinyin oder Hanzi.</li><li><b>Lies</b> Angebot und Bewertungen und <b>vergleiche</b>.</li><li><b>Frag</b> im Chat nach: Wann kommt das Paket?${b?'':' Ist es '+(a.frei?'gut':eig(a.t)[2])+'? Geht es billiger?'}</li><li><b>Bestell</b> mit Bens Daten.</li></ul></div>
+`;if(a&&!S.auswahl)m=`<div class="karte"><h2>Bens Daten (erfunden)</h2><div class="t"><span>Míngzi: <span class="py" style="display:inline">Ben</span></span><br><span>Diànhuà: 138 0013 8000</span><br><span>Dìzhǐ: <span class="py" style="display:inline">Běijīng, Yínxìng Hútòng 8 hào</span> ${S.s!=='py'?'<span class="hz" style="display:inline">北京，银杏胡同8号</span>':''}</span></div></div>`;
+ m+=`<div class="karte"><details ${S.voc?'open':''} id="vd"><summary style="font:600 18px 'Fredoka MM';color:var(--dunkel);cursor:pointer">Wörter</summary><div class="vok" style="margin-top:12px">${VOK.map(v=>`<div><b class="py">${v[0]}${v[3]?'<span class="neu">neu</span>':''}</b><span class="hz">${v[1]}</span><br><span class="de">${v[2]}</span></div>`).join('')}</div></details></div>`;return[h,m]}
+let letzte='';
+function malen(){const f=document.activeElement,id=f&&f.id,sel=f&&f.selectionStart;[$('links').innerHTML,$('mehr').innerHTML]=links();$('laden').innerHTML=laden();document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.w));document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.s));
+ const c=$('cl');if(c)c.scrollTop=c.scrollHeight;if(S.v==='chat'&&(id==='msg'||letzte==='chat')&&$('msg'))$('msg').focus({preventScroll:true});else if(id&&$(id)&&/^(q|f_)/.test(id)){$(id).focus({preventScroll:true});try{$(id).setSelectionRange(sel,sel)}catch(e){}}letzte=S.v}
+document.addEventListener('submit',e=>{e.preventDefault();e.target.id==='sf'?suche($('q').value):senden()});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f)S.form[t.dataset.f]=t.value;if(t.id==='bw')S.text=t.value;if(t.id==='msg')S.ein=t.value;if(t.id==='q')S.q=t.value});
+document.addEventListener('click',e=>{if(e.target.closest('#vd summary')){S.voc=!S.voc;return}const b=e.target.closest('button');if(!b||b.disabled||b.type==='submit'&&b.form)return;const d=b.dataset;
+ if(d.w){if(d.w===S.w)return;S.w=d.w;S.a&&S.v!=='ende'?neu(S.a):malen();return}
+ if(d.s)S.s=d.s;else if(d.auf!=null){S.auswahl=0;S.mitde={};return neu(auftrag(FEST[d.auf]))}
+ else if(d.t)return suche(S.s==='hz'?T[d.t][1]:T[d.t][0]);
+ else if(d.p){S.p=S.alle.find(p=>p.id==d.p);S.wahl={};S.chat=[{l:L('Qīn, nǐ hǎo! Nǐ xiǎng wèn shénme?','亲，你好！你想问什么？','Hallo! Was möchtest du fragen?')}];S.meldung='';S.mitde={b:S.mitde.b};S.v='ware'}
+ else if(d.c)S.wahl.c=d.c;else if(d.g)S.wahl.g=d.g;else if(d.de)S.mitde[d.de]=!S.mitde[d.de];else if(d.z){S.meldung='';S.v=d.z}
+ else if(d.vor){S.ein=d.vor;malen();const m=$('msg'),i=d.vor.indexOf('…');m.focus();if(i>=0)m.setSelectionRange(i,i+1);return}
+ else if(d.st)S.st=+d.st;else if(d.hoer){const l=d.hoer==='b'?brief(S.a):[S.chat[d.hoer].l];return sprich(l)}
+ else if(d.go){const g=d.go;if(g==='zufall'){S.auswahl=0;S.st=0;S.mitde={};return neu(auftrag({}))}if(g==='frei'){S.auswahl=0;S.mitde={};return neu({...FREI})}if(g==='aus'){S.auswahl=1;S.a=null;S.v='home'}
+  if(g==='chat'){S.v='chat';S.meldung=''}if(g==='kasse'){if(!S.wahl.c||S.p.gr&&!S.wahl.g){S.meldung='Wähle zuerst '+(!S.wahl.c?'eine Farbe':'')+(!S.wahl.c&&S.p.gr&&!S.wahl.g?' und ':'')+(S.p.gr&&!S.wahl.g?'eine Größe':'')+'.'}else{S.meldung='';S.v='kasse'}}
+  if(g==='bestellen')return bestellen();if(g==='paket')return paket();if(g==='zurueck'){S.v='home';S.q='';S.best=null}if(g==='bewertung')S.v='bewertung';if(g==='ende')S.v='ende';
+  if(g==='kopie'){navigator.clipboard&&navigator.clipboard.writeText(S.log.join('\n')+'\n\nBewertung: '+S.text).then(()=>{$('kop').textContent='Kopiert'});return}}
+ malen();if(S.v==='ware'&&S.meldung){const i=document.querySelector('#laden .inh');i.scrollTop=i.scrollHeight}});
+let stimme=null;const holStimme=()=>{if(!window.speechSynthesis)return;const v=speechSynthesis.getVoices().filter(x=>/^zh[-_]CN/i.test(x.lang)),n=v.find(x=>/Tingting|Xiaoxiao/i.test(x.name))||v[0]||null;if(n!==stimme){stimme=n;malen()}};
+function sprich(l){speechSynthesis.cancel();l.forEach(s=>{const u=new SpeechSynthesisUtterance(s.hz);u.voice=stimme;u.lang='zh-CN';u.rate=S.w==='basis'?.75:.95;speechSynthesis.speak(u)})}
+malen();holStimme();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=holStimme;
+</script></body></html>
