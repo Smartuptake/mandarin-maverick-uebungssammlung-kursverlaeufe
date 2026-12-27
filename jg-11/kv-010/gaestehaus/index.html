@@ -175,7 +175,7 @@ button { font: inherit; border: 0; cursor: pointer; }
  </div>
 </div>
 
-<script src="clips.js?v=2"></script>
+<script src="clips.js?v=3"></script>
 <script>
 const LOGO = '<img src="logo.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:18px">';
 
@@ -222,13 +222,13 @@ async function bereit(s) {
   schritt(); n--;
   // Ton und Video vollständig vorladen (langsames Netz: lieber einmal warten als ruckeln)
   await Promise.all(CLIPS.map(async c => {
-    try { const r = await fetch(`audio/${c.nr}.mp3?v=2`); puffer[c.nr] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('Ton', c.nr, e); }
+    try { const r = await fetch(`audio/${c.nr}.mp3?v=3`); puffer[c.nr] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('Ton', c.nr, e); }
     schritt();
-    try { const r = await fetch(`video/${c.nr}.mp4?v=2`); videoBauen(c, URL.createObjectURL(await r.blob())); } catch (e) { console.warn('Video', c.nr, e); }
+    try { const r = await fetch(`video/${c.nr}.mp4?v=3`); videoBauen(c, URL.createObjectURL(await r.blob())); } catch (e) { console.warn('Video', c.nr, e); }
     schritt();
   }));
   CLIPS.forEach(c => [85, 70].forEach(async t => {
-    try { const r = await fetch(`audio/${c.nr}-t${t}.mp3?v=2`); puffer[`${c.nr}-t${t}`] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) {}
+    try { const r = await fetch(`audio/${c.nr}-t${t}.mp3?v=3`); puffer[`${c.nr}-t${t}`] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) {}
   }));
   // Standbild vor dem ersten Abspielen
   videoZeigen(CLIPS[0].nr, false); const b0 = CLIPS.find(c => c.wer === 'becker'); if (b0) videoZeigen(b0.nr, false);
