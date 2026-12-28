@@ -226,7 +226,7 @@ async function bereit(s) {
   await Promise.all(CLIPS.map(async c => {
     try { const r = await fetch(`audio/${c.nr}.mp3?v=1`); puffer[c.nr] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('Ton', c.nr, e); }
     schritt();
-    try { const r = await fetch(`video/${c.nr}.mp4?v=1`); videoBauen(c, URL.createObjectURL(await r.blob())); } catch (e) { console.warn('Video', c.nr, e); }
+    try { const r = await fetch(`https://smartuptake.github.io/mandarin-maverick-videos/jg-11/kv-013/anruf-7/video/${c.nr}.mp4?v=1`); videoBauen(c, URL.createObjectURL(await r.blob())); } catch (e) { console.warn('Video', c.nr, e); }
     schritt();
   }));
   CLIPS.forEach(c => [85, 70].forEach(async t => {

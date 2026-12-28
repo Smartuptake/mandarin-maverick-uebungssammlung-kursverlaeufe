@@ -4,6 +4,7 @@
   "ebene1": "Jahrgangsstufe",
   "ebene2": "einen Kursverlauf",
   "hinweisStart": "Wähle deine Jahrgangsstufe.",
+  "scorm": false,
   "bereiche": [
     {
       "id": "jg-10",

@@ -36,6 +36,9 @@ ${body}
 `;
 }
 
+// Moodle-Pakete nur, wenn sammlung.json nicht "scorm": false enthält (Kursverläufe: seit 28.12.2026 aus, Moodle ruht)
+const MIT_SCORM = cfg.scorm !== false;
+
 /* ───── Katalog einsammeln ───── */
 // Ebene 1 = Bereich (z. B. Jahrgangsstufe, HSK-Stufe), Ebene 2 = Gruppe (Kursverlauf, Grammatikstruktur),
 // Ebene 3 = Übungskoffer. Eine Gruppe ist jeder Unterordner mit gruppe.json.
@@ -58,7 +61,7 @@ for (const b of cfg.bereiche) {
         beschreibung: k.kurzbeschreibung || '',
         anzahl: k.uebungen.length,
         dauer: k.dauer || '',
-        scorm: `scorm/MM_${k.kennung}_${k.kurz}_SCORM_${k.version || 'v01'}.zip`,
+        ...(MIT_SCORM ? { scorm: `scorm/MM_${k.kennung}_${k.kurz}_SCORM_${k.version || 'v01'}.zip` } : {}),
       });
     }
     eintrag.gruppen.push(g);
@@ -87,7 +90,7 @@ for (const b of katalog.bereiche) {
 }
 
 /* ───── SCORM-Pakete ───── */
-if (!process.argv.includes('--ohne-scorm')) {
+if (MIT_SCORM && !process.argv.includes('--ohne-scorm')) {
   const tmpRoot = fs.mkdtempSync(path.join(fs.realpathSync(process.env.TMPDIR || '/tmp'), 'mm-scorm-'));
   fs.mkdirSync(path.join(ROOT, 'scorm'), { recursive: true });
   for (const b of katalog.bereiche) {

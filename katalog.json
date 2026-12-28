@@ -21,48 +21,42 @@
               "titel": "[[Nǐ hǎo!]] Begrüßen, Name, Befinden",
               "beschreibung": "In diesem Koffer übst du alles aus den Lernschritten 1, 4 und 5: begrüßen, Namen sagen und erfragen, nach dem Befinden fragen und dich verabschieden.",
               "anzahl": 9,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-001_begruessen_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "02-pinyin-toene",
               "titel": "Pinyin und Töne · [[pīnyīn]] {{拼音}}",
               "beschreibung": "Hier trainierst du Ohr und Stift: Töne erkennen, Tonzeichen setzen, Regeln anwenden – und deine eigene Aussprache aufnehmen.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-001_pinyin-toene_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "03-klassenraum",
               "titel": "Im Klassenzimmer · [[Qǐng zuò!]]",
               "beschreibung": "Die wichtigsten Sätze für den Chinesischunterricht – verstehen, reagieren, nachfragen.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-001_klassenraum_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "04-herkunft-wohnort",
               "titel": "[[Nǐ shì nǎ guó rén?]] Herkunft und Wohnort",
               "beschreibung": "Länder, Nationalitäten, Herkunft und Wohnort – mit Ben, Scott, Lulu und den Austauschschülern aus aller Welt.",
               "anzahl": 8,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-001_herkunft_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "05-zahlen-alter",
               "titel": "Zahlen bis 100 und das Alter",
               "beschreibung": "Zählen, rechnen, Zahlen hören – und höflich nach dem Alter fragen.",
               "anzahl": 6,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-001_zahlen-alter_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "06-lektionstext-comic",
               "titel": "Bens erster Schultag · Lektionstext, Fotostory, Zeichen",
               "beschreibung": "Lies und höre Bens ersten Schultag, die Fotostory und die Vorstellungsrunde – und schreib deinen eigenen Steckbrief.",
               "anzahl": 7,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-001_lektionstext_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             }
           ]
         },
@@ -77,48 +71,42 @@
               "titel": "Berufe – „Nǐ zuò shénme gōngzuò?“",
               "beschreibung": "In diesem Koffer übst du Lernschritt 1: Berufe – „Nǐ zuò shénme gōngzuò?“.",
               "anzahl": 7,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-002_berufe_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "02-familie",
               "titel": "Familie – „Nǐ jiā yǒu jǐ kǒu rén?“",
               "beschreibung": "In diesem Koffer übst du Lernschritt 2: Familie – „Nǐ jiā yǒu jǐ kǒu rén?“.",
               "anzahl": 8,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-002_familie_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "03-wo-sind-denn-alle",
               "titel": "Wo sind denn alle? – „Tā zài gōngyuán tiàowǔ.“",
               "beschreibung": "In diesem Koffer übst du Lernschritt 3: Wo sind denn alle? – „Tā zài gōngyuán tiàowǔ.",
               "anzahl": 6,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-002_wo-sind-denn-alle_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "04-wohin-gehen-wir",
               "titel": "Wohin gehen wir? – „Wǒmen qù kāfēiguǎn hē kāfēi ba!“",
               "beschreibung": "In diesem Koffer übst du Lernschritt 4: Wohin gehen wir? – „Wǒmen qù kāfēiguǎn hē kāfēi ba!“.",
               "anzahl": 8,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-002_wohin-gehen-wir_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "05-klassenraumsprache-ii",
               "titel": "Klassenraumsprache II – „… yòng Zhōngwén zěnme shuō?“",
               "beschreibung": "In diesem Koffer übst du Lernschritt 5: Klassenraumsprache II – „… yòng Zhōngwén zěnme shuō?“.",
               "anzahl": 6,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-002_klassenraumsprache-i_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "06-texte",
               "titel": "Lektionstexte, Hörtexte und Fotostory",
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 4,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-002_texte_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             }
           ]
         },
@@ -133,56 +121,49 @@
               "titel": "Wem gehört das? – Gegenstände, Personen, Besitz",
               "beschreibung": "In diesem Koffer übst du Lernschritt 1: Wem gehört das? – Gegenstände, Personen, Besitz.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-003_wem-gehort-das_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "02-wo-ist-mein-handy",
               "titel": "Wo ist mein Handy? – Zimmer und Lokalisierer",
               "beschreibung": "In diesem Koffer übst du Lernschritt 2: Wo ist mein Handy? – Zimmer und Lokalisierer.",
               "anzahl": 4,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-003_wo-ist-mein-handy_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "03-wie-viele-wie-viel-kostet-da",
               "titel": "Wie viele? Wie viel kostet das? – Zählwörter und Preise",
               "beschreibung": "In diesem Koffer übst du Lernschritt 3: Wie viele? Wie viel kostet das? – Zählwörter und Preise.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-003_wie-viele-wie-viel-k_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "04-wer-ist-groer",
               "titel": "Wer ist größer? – Beschreiben und vergleichen",
               "beschreibung": "In diesem Koffer übst du Lernschritt 4: Wer ist größer? – Beschreiben und vergleichen.",
               "anzahl": 4,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-003_wer-ist-groer_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "05-unser-stundenplan",
               "titel": "Unser Stundenplan – Schulfächer",
               "beschreibung": "In diesem Koffer übst du Lernschritt 5: Unser Stundenplan – Schulfächer.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-003_unser-stundenplan_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "06-was-machst-du-gern",
               "titel": "Was machst du gern? – Hobbys, Fähigkeiten, Begründungen",
               "beschreibung": "In diesem Koffer übst du Lernschritt 6: Was machst du gern? – Hobbys, Fähigkeiten, Begründungen.",
               "anzahl": 4,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-003_was-machst-du-gern_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "07-texte",
               "titel": "Lektionstexte, Hörtexte und Fotostory",
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-003_texte_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             }
           ]
         },
@@ -197,48 +178,42 @@
               "titel": "Wie spät ist es? – Uhrzeit und Tageszeiten",
               "beschreibung": "In diesem Koffer übst du Lernschritt 1: Wie spät ist es? – Uhrzeit und Tageszeiten.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-004_wie-spat-ist-es_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "02-der-wievielte-ist-heute",
               "titel": "Der Wievielte ist heute? – Wochentage, Datum, Monate, Jahreszeiten",
               "beschreibung": "In diesem Koffer übst du Lernschritt 2: Der Wievielte ist heute? – Wochentage, Datum, Monate, Jahreszeiten.",
               "anzahl": 6,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-004_der-wievielte-ist-he_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "03-bens-tag",
               "titel": "Bens Tag – Tagesroutinen und Reihenfolge",
               "beschreibung": "In diesem Koffer übst du Lernschritt 3: Bens Tag – Tagesroutinen und Reihenfolge.",
               "anzahl": 6,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-004_bens-tag_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "04-basketball-am-samstag",
               "titel": "Basketball am Samstag? – Sich verabreden",
               "beschreibung": "In diesem Koffer übst du Lernschritt 4: Basketball am Samstag? – Sich verabreden.",
               "anzahl": 6,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-004_basketball-am-samsta_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "05-stundenplan-pflichten-to-do-",
               "titel": "Stundenplan, Pflichten, To-do-Liste",
               "beschreibung": "In diesem Koffer übst du Lernschritt 5: Stundenplan, Pflichten, To-do-Liste.",
               "anzahl": 6,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-004_stundenplan-pflichte_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "06-texte",
               "titel": "Lektionstexte, Hörtexte und Fotostory",
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-004_texte_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             }
           ]
         },
@@ -253,56 +228,49 @@
               "titel": "Ānāns Geburtstag – Geburtstag, Geburtsort, Glückwünsche",
               "beschreibung": "In diesem Koffer übst du Lernschritt 1: Ānāns Geburtstag – Geburtstag, Geburtsort, Glückwünsche.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-005_anans-geburtstag_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "02-die-zwolf-tierkreiszeichen",
               "titel": "Die zwölf Tierkreiszeichen",
               "beschreibung": "In diesem Koffer übst du Lernschritt 2: Die zwölf Tierkreiszeichen.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-005_die-zwolf-tierkreisz_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "03-charakter-starken-und-schwac",
               "titel": "Charakter, Stärken und Schwächen, Interessen, Vergleiche",
               "beschreibung": "In diesem Koffer übst du Lernschritt 3: Charakter, Stärken und Schwächen, Interessen, Vergleiche.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-005_charakter-starken-un_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "04-kontaktdaten-wechat-und-gluc",
               "titel": "Kontaktdaten, WeChat und Glückszahlen",
               "beschreibung": "In diesem Koffer übst du Lernschritt 4: Kontaktdaten, WeChat und Glückszahlen.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-005_kontaktdaten-wechat-_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "05-telefonieren-und-sich-verabr",
               "titel": "Telefonieren und sich verabreden",
               "beschreibung": "In diesem Koffer übst du Lernschritt 5: Telefonieren und sich verabreden.",
               "anzahl": 6,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-005_telefonieren-und-sic_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "06-bleiben-oder-gehen",
               "titel": "Bleiben oder gehen? – Modalverben im Überblick und Rückblick auf Lernjahr 1",
               "beschreibung": "In diesem Koffer übst du Lernschritt 6: Bleiben oder gehen? – Modalverben im Überblick und Rückblick auf Lernjahr 1.",
               "anzahl": 1,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-005_bleiben-oder-gehen_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "07-texte",
               "titel": "Lektionstexte, Hörtexte und Fotostory",
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-005_texte_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             }
           ]
         }
@@ -324,96 +292,84 @@
               "titel": "[[le]] {{了}} und [[guò]] {{过}}",
               "beschreibung": "Alle Strukturen mit [[le]] und [[guò]] – vom Erkennen bis zum eigenen Chat. 15 Übungen in drei Etappen.",
               "anzahl": 15,
-              "dauer": "ca. 45–60 Minuten",
-              "scorm": "scorm/MM_KV-006_le-guo_SCORM_v04.zip"
+              "dauer": "ca. 45–60 Minuten"
             },
             {
               "id": "01-wieder-da",
               "titel": "Wieder da! – Wiederholung und 了 für Veränderungen",
               "beschreibung": "In diesem Koffer übst du Lernschritt 1: Wieder da! – Wiederholung und 了 für Veränderungen.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-006_wieder-da_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "02-was-kann-dein-handy",
               "titel": "Was kann dein Handy? – Modalverben 会 – 能 – 可以",
               "beschreibung": "In diesem Koffer übst du Lernschritt 2: Was kann dein Handy? – Modalverben 会 – 能 – 可以.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-007_was-kann-dein-handy_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "03-was-hast-du-in-den-ferien-ge",
               "titel": "Was hast du in den Ferien gemacht? – 了 für abgeschlossene Handlungen",
               "beschreibung": "In diesem Koffer übst du Lernschritt 3: Was hast du in den Ferien gemacht? – 了 für abgeschlossene Handlungen.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-006_was-hast-du-in-den-f_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "04-warst-du-schon-einmal",
               "titel": "Warst du schon einmal …? – 过 für Erfahrungen",
               "beschreibung": "In diesem Koffer übst du Lernschritt 4: Warst du schon einmal …? – 过 für Erfahrungen.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-006_warst-du-schon-einma_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "05-wo-ist-mein-handy",
               "titel": "Wo ist mein Handy? – 一 … 就 …, Ergebniskomplement, 又",
               "beschreibung": "In diesem Koffer übst du Lernschritt 5: Wo ist mein Handy? – 一 … 就 …, Ergebniskomplement, 又.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-007_wo-ist-mein-handy_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "06-handy",
               "titel": "Handy – Freund oder Feind? – Meinungen und „NO WORDS“",
               "beschreibung": "In diesem Koffer übst du Lernschritt 6: Handy – Freund oder Feind? – Meinungen und „NO WORDS“.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-007_handy_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "07-meine-zukunft",
               "titel": "Meine Zukunft – Pläne, Wünsche und Gespräche",
               "beschreibung": "In diesem Koffer übst du Lernschritt 7: Meine Zukunft – Pläne, Wünsche und Gespräche.",
               "anzahl": 6,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-008_meine-zukunft_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "08-texte",
               "titel": "Lektionstexte, Hörtexte und Fotostory",
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 4,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-006-bis-008_texte_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "09-und-dann",
               "titel": "Lernschritt 4 (Heft 006): Und dann …? – Sätze verknüpfen mit 和 & Co.",
               "beschreibung": "In diesem Koffer übst du Lernschritt 4 aus Heft 006: Wann darfst du 和 benutzen – und womit verbindest du sonst Sätze? Erst die Wörter, dann die Regeln, dann erzählst du selbst.",
               "anzahl": 9,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-006_und-dann_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "10-meinung-und-reden",
               "titel": "Lernschritt 7 und 8 (Heft 007): Meinung sagen – und Reden ist nicht gleich reden",
               "beschreibung": "In diesem Koffer übst du die Redemittel zum Debattieren aus Lernschritt 7 und die vier Rede-Verben aus Lernschritt 8.",
               "anzahl": 9,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-007_meinung-und-reden_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "11-bald-gehts-los",
               "titel": "Lernschritt 9 und 10 (Heft 008): Über die Zukunft sprechen – Bald geht's los!",
               "beschreibung": "In diesem Koffer übst du die Zukunft: Zeitangaben, kuài/jiù yào … le, huì, yào und die Planverben.",
               "anzahl": 10,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-008_bald-gehts-los_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             }
           ]
         },
@@ -428,48 +384,42 @@
               "titel": "Wie kommst du dahin? – Verkehrsmittel, Entfernung, Fahrzeit",
               "beschreibung": "In diesem Koffer übst du Lernschritt 1: Wie kommst du dahin? – Verkehrsmittel, Entfernung, Fahrzeit.",
               "anzahl": 6,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-009_wie-kommst-du-dahin_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "02-qingwen-zenme-zou",
               "titel": "Qǐngwèn, … zěnme zǒu? – Nach dem Weg fragen, den Weg beschreiben",
               "beschreibung": "In diesem Koffer übst du Lernschritt 2: Qǐngwèn, … zěnme zǒu? – Nach dem Weg fragen, den Weg beschreiben.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-009_qingwen-zenme-zou_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "03-shifu-qing-tingche",
               "titel": "Shīfu, qǐng tíngchē! – Taxi, U-Bahn, Leihfahrrad",
               "beschreibung": "In diesem Koffer übst du Lernschritt 3: Shīfu, qǐng tíngchē! – Taxi, U-Bahn, Leihfahrrad.",
               "anzahl": 7,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-009_shifu-qing-tingche_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "04-zhe-jiu-shi-women-jia",
               "titel": "Zhè jiù shì wǒmen jiā – Häuser, Wohnungen, Zimmer",
               "beschreibung": "In diesem Koffer übst du Lernschritt 4: Zhè jiù shì wǒmen jiā – Häuser, Wohnungen, Zimmer.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-009_zhe-jiu-shi-women-ji_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "05-mein-schulweg-mein-zimmer",
               "titel": "Mein Schulweg, mein Zimmer – Anwendung (keine neuen Wörter)",
               "beschreibung": "In diesem Koffer übst du Lernschritt 5: Mein Schulweg, mein Zimmer – Anwendung (keine neuen Wörter).",
               "anzahl": 1,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-009_mein-schulweg-mein-z_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             },
             {
               "id": "06-texte",
               "titel": "Lektionstexte, Hörtexte und Fotostory",
               "beschreibung": "In diesem Koffer liest und hörst du die längeren Texte des Kursverlaufs: Lektionstext, Hörtext und Sprachmittlung.",
               "anzahl": 5,
-              "dauer": "ca. 30–45 Minuten",
-              "scorm": "scorm/MM_KV-009_texte_SCORM_v01.zip"
+              "dauer": "ca. 30–45 Minuten"
             }
           ]
         }

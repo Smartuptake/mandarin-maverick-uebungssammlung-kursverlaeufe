@@ -67,11 +67,11 @@ async function start() {
     (g.verweise || []).forEach((v) => k.appendChild(kachel(v.url, fmt(v.titel), v.beschreibung ? fmt(v.beschreibung) : '', `${v.anzahl ? v.anzahl + ' Übungen · ' : ''}${esc(v.dauer || '')}${v.quelle ? ' · ' + esc(v.quelle) : ''}`)));
     root.appendChild(k);
     if (!anzahlUebungen(g)) root.appendChild(el('p', { class: 'leer-hinweis' }, 'Zu dieser Struktur kommen bald Übungen dazu.'));
-    if (g.koffer.length) {
+    if (g.koffer.some((kf) => kf.scorm)) {
       const d = el('details', { class: 'spick', style: 'margin-top:32px' });
       d.innerHTML = `<summary>Für Lehrkräfte: Moodle-Pakete (SCORM)</summary>
         <div class="inhalt"><p>In Moodle: <em>Aktivität oder Material anlegen → SCORM-Paket</em> → Zip-Datei hochladen. Punkte und Bearbeitungsstand erscheinen dann im Bewertungsbuch.</p>
-        <ul>${g.koffer.map((kf) => `<li><a href="${BASIS}${kf.scorm}" download>${fmt(kf.titel)} – SCORM-Paket</a></li>`).join('')}</ul></div>`;
+        <ul>${g.koffer.filter((kf) => kf.scorm).map((kf) => `<li><a href="${BASIS}${kf.scorm}" download>${fmt(kf.titel)} – SCORM-Paket</a></li>`).join('')}</ul></div>`;
       root.appendChild(d);
     }
   }

@@ -13,7 +13,6 @@ jg-11/kv-006/gruppe.json              ein Kursverlauf: Titel und Themen
 jg-11/kv-006/01-le-guo/koffer.json    ein Übungskoffer: alle Inhalte
 engine/                               die Übungs-Software (für alle Koffer gleich)
 assets/                               Logo, Icons, Figuren
-scorm/                                fertige Moodle-Pakete (werden erzeugt)
 tools/                                build.mjs, test.mjs, engine-abgleichen.sh
 ```
 
@@ -48,14 +47,13 @@ Lösungsvarianten: `"Wǒ méi (yǒu) chī."` akzeptiert mit und ohne *yǒu*.
 
 ```bash
 node tools/test.mjs     # Selbstkontrolle: jede Lösung muss die eigene Prüfung bestehen
-node tools/build.mjs    # Übersichtsseiten, katalog.json und SCORM-Pakete neu erzeugen
+node tools/build.mjs    # Übersichtsseiten und katalog.json neu erzeugen
 ```
 
-## Moodle
+## Moodle und Videos
 
-Im Kursverlauf unten „Für Lehrkräfte: Moodle-Pakete (SCORM)“ → Zip-Datei herunterladen →
-in Moodle *Aktivität anlegen → SCORM-Paket* → hochladen. Punkte und Status erscheinen im Bewertungsbuch.
-Audio, eigene Mind-Maps und Texte geben die Lernenden über eine Moodle-Aufgabe ab.
+Moodle-Pakete (SCORM) werden seit dem 28.12.2026 nicht mehr erzeugt (`"scorm": false` in `sammlung.json`; mit `true` entstehen sie wieder).
+Die Videodateien liegen in der Sammlung `mandarin-maverick-videos`, in derselben Ordnerstruktur; die Seiten bleiben hier.
 
 ## Datenschutz
 
