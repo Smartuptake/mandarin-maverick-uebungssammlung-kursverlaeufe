@@ -14,7 +14,8 @@ html, body { margin: 0; height: 100%; background: #111; font-family: -apple-syst
 button { font: inherit; border: 0; cursor: pointer; }
 
 /* Start */
-#start { background: linear-gradient(180deg, #F3FAFA, #E0F1F1); color: #111; padding: 48px 28px; text-align: center; justify-content: center; gap: 18px; }
+#start { background: linear-gradient(180deg, #F3FAFA, #E0F1F1); color: #111; padding: 48px 28px; text-align: center; justify-content: safe center; overflow-y: auto; gap: 18px; }
+#start > * { flex: none; }
 #start h1 { font-size: 26px; margin: 0; color: var(--blau); }
 #start p { margin: 0; line-height: 1.5; color: #333; }
 #start ul { text-align: left; margin: 0 auto; padding-left: 20px; line-height: 1.8; color: #333; }
